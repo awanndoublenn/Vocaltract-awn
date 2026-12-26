@@ -1,0 +1,1329 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VocalTractAI V11</title>
+<script>try{if(!localStorage.getItem('vt12_fresh')){Object.keys(localStorage).filter(k=>/^vt/.test(k)&&k!=='vt_ky').forEach(k=>localStorage.removeItem(k));localStorage.setItem('vt12_fresh','1')}}catch(e){}</script>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#102a6b"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--navy:#102a6b;--amber:#cea273;--cur:#015185;--sky:#5990c0;--cream:#fcedd3;--paper:#fff8ea;--tint:#cfe3f4;--bad:#f2b5a7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--navy);color:var(--navy);font:600 15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+.app{max-width:480px;margin:auto;min-height:100dvh;background:var(--cream);position:relative;padding-bottom:32px;overflow:hidden}
+.ban{position:relative;height:124px;background:linear-gradient(165deg,var(--cur),var(--sky));overflow:hidden}
+.cl{position:absolute;background:#fff8ea;border-radius:99px;opacity:.85}.cl:after{content:"";position:absolute;left:18%;top:-45%;width:50%;height:140%;background:inherit;border-radius:50%}
+.nt{position:absolute;font-size:26px;color:var(--cream);cursor:pointer;animation:bob 3s ease-in-out infinite;user-select:none;text-shadow:0 3px 0 #10286b66}
+@keyframes bob{50%{transform:translateY(-9px) rotate(9deg)}}
+.id{text-align:center;margin-top:-54px;position:relative}
+.av{position:relative;display:block;width:104px;height:104px;margin:0 auto 6px;border-radius:50%;cursor:pointer;background:linear-gradient(145deg,var(--sky),var(--cur));border:4px solid var(--paper);box-shadow:0 0 0 3px var(--navy),0 8px 0 3px #10286b33;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.av span{position:absolute;inset:0;display:grid;place-items:center;font:900 44px system-ui;color:var(--cream)}
+input.fi{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3;font-size:0}.cam{position:absolute;left:0;right:0;bottom:0;background:#102a6bcc;color:var(--cream);font-size:11px;padding:3px 0 5px;text-align:center;font-weight:800;pointer-events:none}
+input.nm{font:900 28px system-ui;color:var(--navy);background:none;border:0;text-align:center;width:min(100%,300px);outline:none;border-radius:10px}input.nm:focus{background:#10286b14}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2.5px solid var(--navy);border-radius:12px;padding:5px 12px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 var(--navy);transition:.1s}.chip:active{transform:translateY(3px);box-shadow:none}
+.chip.s{background:var(--tint)}.chip.t{background:var(--amber)}
+hr{border:0;border-top:3px solid #10286b1f;margin:14px 16px}
+.tabs{display:flex;gap:8px;margin:0 16px}.tabs button{flex:1;font:inherit;font-weight:800;font-size:14px;color:var(--mut,#10286b99);background:#10286b0f;border:2.5px solid transparent;border-radius:16px;padding:12px 4px;cursor:pointer;transition:.15s}
+.tabs button.on{background:var(--cur);color:var(--cream);border-color:var(--navy);box-shadow:0 5px 0 var(--navy);transform:translateY(-2px)}
+.pn{display:none;padding:0 16px;animation:in .3s}.pn.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font:900 22px system-ui;margin:4px 0 12px}h3{font:800 12px system-ui;letter-spacing:.14em;margin:0 0 8px;color:#10286bb0}
+.rg{display:grid;grid-template-columns:1fr 74px 1fr;gap:6px;align-items:start}
+.kb{position:relative;display:flex;height:86px;touch-action:none;user-select:none;-webkit-user-select:none;border:2.5px solid var(--navy);border-radius:10px;background:var(--navy)}
+.k{cursor:pointer}.w2{height:100%;background:var(--paper);border-right:2px solid var(--navy);transition:background .06s}.w2:last-child{border-right:0}
+.w2.ir{background:var(--tint)}.w2.an{background:var(--amber)}
+.b2{position:absolute;top:0;height:60%;background:var(--navy);border-radius:0 0 5px 5px;z-index:2;transition:background .06s}.b2.an{background:var(--sky)}
+.w2.on{background:#e6c99b}.w2.an.on{background:#b98a5a}.b2.on{background:var(--sky)}
+.bw{position:relative;height:60px}.bd{position:absolute;top:8px;transform:translateX(-50%);text-align:center;pointer-events:none}
+.bd i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font:900 12px system-ui;font-style:normal;margin:auto}
+.bd.low i{background:var(--amber);color:var(--navy)}.bd.high i{background:var(--cur);color:var(--cream)}.bd small{font-size:12px;font-weight:700;color:var(--mut,#10286b99)}
+.cn{text-align:center;padding-top:26px}.ar{font-size:16px;letter-spacing:1px;white-space:nowrap}.cn b{display:block;font-size:12px;margin-top:2px}
+.pl{margin:8px auto 0;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--navy);background:var(--amber);font-size:13px;cursor:pointer;box-shadow:0 3px 0 var(--navy);padding:0;color:var(--navy)}.pl:active{transform:translateY(3px);box-shadow:none}
+.trk{position:relative;height:6px;margin:10px 6px 0;border-radius:4px;background:#10286b22}.th{position:absolute;top:-5px;left:0;width:16px;height:16px;border-radius:50%;background:var(--cur);border:2.5px solid var(--navy);transition:left .15s}
+#thl{font-size:12px;min-height:18px;margin-top:8px;font-weight:800}
+.bt{display:flex;gap:12px;margin-top:6px}
+.b{flex:1;font:inherit;font-weight:900;font-size:15px;color:var(--navy);border:2.5px solid var(--navy);border-radius:16px;padding:15px 6px;cursor:pointer;box-shadow:0 6px 0 var(--navy);transition:.08s}.b:active{transform:translateY(6px);box-shadow:none}
+.b.y{background:var(--amber)}.b.g{background:var(--tint)}
+.vp{margin:0 0 4px;font-weight:600;color:#10286bdd}.sk{height:9px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,#10286b14,#10286b30,#10286b14);background-size:200%;animation:sh 1.8s infinite}@keyframes sh{to{background-position:-200%}}
+.tg{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.t{font:inherit;font-weight:700;font-size:14px;color:var(--navy);border:0;border-radius:12px;padding:9px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:.1s}.t:active{transform:scale(.96)}
+.t.ok{background:var(--tint)}.t.no{background:var(--bad)}.t.sel{outline:2.5px solid var(--navy)}.t u{text-decoration:none;font-size:11px;border:1.5px solid currentColor;border-radius:50%;width:16px;height:16px;display:grid;place-items:center;opacity:.6}
+#td{display:none;margin-top:10px;padding:12px 14px;border:2.5px solid var(--navy);border-radius:14px;background:var(--paper);font-size:14px;animation:in .25s}
+.em{text-align:center;padding:34px 10px;border:2.5px dashed #10286b44;border-radius:18px}.em big{font-size:40px;display:block}
+#ts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--cream);padding:9px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}#ts.on{opacity:1;transform:translateX(-50%)}
+#np{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:4px 14px;border-radius:99px;font-size:13px;font-weight:800;opacity:0;transition:.2s;z-index:20;pointer-events:none}#np.on{opacity:1}
+.up{position:relative;display:block;text-align:center;padding:24px 10px;border:2.5px dashed #10286b66;border-radius:18px;cursor:pointer}.up big{font-size:34px;display:block}.up small{display:block;color:var(--mut,#10286b99)}
+.stt{font-size:13px;min-height:18px;margin:8px 0;font-weight:700}
+.sumg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}.sc{border:2.5px solid var(--navy);border-radius:14px;padding:8px 10px;background:var(--paper);box-shadow:0 3px 0 var(--navy)}.sc small{display:block;font-size:11px;color:var(--mut,#10286b99)}.sc b{font-size:16px}
+.sm{margin:6px 0}.sm .kb{height:64px}.sm .w2{background:#46629f}.sm .b2{background:#0a1a45}.sm .w2.u1{background:#5ee0a0}.sm .w2.u2{background:#fff}.sm .w2.u3{background:#b48cff}.sm .b2.u1{background:#2fa56e}.sm .b2.u2{background:#dcdcdc}.sm .b2.u3{background:#8a5cf0}.sm .k.on{filter:brightness(.75)}
+.leg{font-size:12px;color:var(--mut,#10286b99);margin:6px 0}.leg i,.pills i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 8px;vertical-align:middle}.leg i:first-child{margin-left:0}
+.ng{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.ng b{font-size:12px;min-width:76px}.np{font-size:12px;font-weight:800;padding:2px 9px;border-radius:9px;border:2px solid var(--navy)}.np.sup{background:#5ee0a0}.np.uns{background:#fff}.np.res{background:#b48cff}
+.fcard{border:2.5px solid var(--navy);border-radius:18px;padding:12px;margin:12px 0;background:var(--paper)}.fh{display:flex;justify-content:space-between;gap:8px;font-size:14px}.fh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pills{font-size:12px;margin:6px 0 8px}.pills i:first-child{margin-left:0}
+.gw{position:relative;background:#0b1f58;border:2.5px solid var(--navy);border-radius:12px;overflow:hidden}.gw canvas{display:block;width:100%;height:170px;touch-action:pan-y}
+.tip{position:absolute;display:none;pointer-events:none;background:var(--paper);border:2px solid var(--navy);border-radius:10px;padding:5px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:5}
+.fcard audio{width:100%;margin-top:10px}details{margin-top:8px}summary{cursor:pointer;font-weight:800;font-size:13px}
+.tw{overflow:auto;max-height:240px;border:2px solid #10286b33;border-radius:10px;margin-top:6px}.tw table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.tw th{position:sticky;top:0;background:var(--cream);text-align:left}.tw th,.tw td{padding:5px 8px;border-bottom:1px solid #10286b1f}.dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1.5px solid #10286b66}
+.keyb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13px}.keyb input{flex:1;min-width:190px;padding:9px 12px;border:2.5px solid var(--navy);border-radius:12px;background:var(--paper);font:inherit;color:var(--navy)}.keyb small{width:100%;color:var(--mut,#10286b99)}
+.lk{font:inherit;font-weight:800;font-size:12px;padding:6px 12px;border:2.5px solid var(--navy);border-radius:10px;background:var(--amber);cursor:pointer;color:var(--navy)}
+.aic{border:2.5px solid var(--navy);border-radius:18px;padding:12px 16px;margin:12px 0;background:var(--tint)}.aic ol{margin:4px 0 8px;padding-left:20px}.aic li{margin:6px 0}.aic p{margin:4px 0}
+.rbox{margin-top:8px;padding:10px 12px;border:2px solid #10286b33;border-radius:12px;background:var(--cream);font-size:12px;line-height:1.55}
+.tc{margin:14px 14px 0;text-align:left;background:#102a6b;color:#fcedd3;border-radius:18px;padding:14px 16px;border:2.5px solid #cea273;box-shadow:0 5px 0 #015185;font-weight:600}.tc1{font:900 24px system-ui;color:#cea273}.tc b{font-weight:900}.tc small{display:block;font-size:12px;opacity:.85;margin-top:4px}.tc .wn{color:#ffc2b5;opacity:1}.tc details{margin-top:10px}.tc .pr{display:flex;justify-content:space-between;font-size:13px;margin-top:10px}.tc .br{height:7px;border-radius:5px;background:#ffffff22}.tc .br i{display:block;height:100%;border-radius:5px;background:#cea273}
+.tb{width:100%;font-size:12px;border-collapse:collapse;white-space:nowrap}.tb th,.tb td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #ffffff22}
+</style></head><body><div class="app">
+<header class="ban" id="ban"><i class="cl" style="left:-6%;top:34px;width:90px;height:24px"></i><i class="cl" style="right:4%;top:20px;width:70px;height:20px"></i></header>
+<div id="np"></div>
+<div class="id">
+<label class="av" title="Ganti foto"><img id="avi" alt=""><span id="avt"></span><b class="cam">📷 Ganti</b><input id="pf" class="fi" type="file" accept="image/*" aria-label="Ganti foto profil"></label>
+<input id="nm" class="nm" maxlength="24" aria-label="Nama" placeholder="@nama">
+<div class="chips" id="chips"></div></div>
+<hr>
+<nav class="tabs" id="tabs"><button class="on" data-t="a">About You</button><button data-t="h">Your History</button><button data-t="n">Your Analyst</button></nav>
+<hr>
+
+<main>
+<div class="pn on" id="p-a">
+<h2>Your vocal range</h2>
+<div class="rg"><div id="pl"></div>
+<div class="cn"><div class="ar">◀╌╌▶</div><b id="cnt"></b><button class="pl" id="play" aria-label="Putar rentang">▶</button><div class="trk"><i class="th" id="th"></i></div><div id="thl"></div></div>
+<div id="ph"></div></div>
+<div class="bt"><button class="b y" id="rt">Retest my range</button><button class="b g" id="sh">Vocal Range ⬆</button></div>
+<hr style="margin:20px 0">
+<h3>ABOUT YOUR VOICE</h3>
+<p class="vp" id="vp">Isi tentang suaraku berdasarkan apa yang didengar. Teks ini akan terisi oleh Gemini setelah rekamanmu dianalisis.</p>
+<div id="sk"><div class="sk"></div><div class="sk" style="width:82%"></div><div class="sk" style="width:60%"></div></div>
+<hr style="margin:18px 0">
+<div class="tg" id="tg"></div><div id="td"></div>
+<p id="tgn" style="font-size:12px;color:var(--mut,#10286b99);margin:12px 0 0">Biru = bagus · merah = belum bagus · tag muncul setelah analisis</p>
+</div>
+<div class="pn" id="p-h"><div class="em"><big>📈</big><h2>Your History</h2>Belum ada riwayat. Progres harianmu muncul di sini setelah analisis ditambahkan.</div></div>
+<div class="pn" id="p-n">
+<h2>Your Analyst</h2>
+<div class="keyb" id="kb"></div>
+<label class="up"><input id="fi" class="fi" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.ogg" aria-label="Unggah rekaman"><big>🎧</big><b>Unggah rekaman</b><small>.wav .mp3 .m4a .ogg · bisa banyak file sekaligus</small></label>
+<div id="st" class="stt"></div>
+<div id="ai" class="aic" style="display:none"></div>
+<div id="res" style="display:none">
+<div class="sumg" id="sum"></div>
+<div style="margin:-6px 0 12px"><button class="lk" id="gb">✨ Analisis ulang dengan Gemini</button> <span id="gs" style="font-size:12px"></span></div>
+<h3>PETA NADA · PENCET UNTUK MENDENGAR</h3>
+<div id="sm" class="sm"></div>
+<div class="leg"><i style="background:#5ee0a0"></i>Support<i style="background:#fff;border:1.5px solid #102a6b"></i>Unsupport<i style="background:#b48cff"></i>Resonance<i style="background:#46629f"></i>belum dinyanyikan<i style="background:#ff5a5f"></i>Strained</div>
+<div id="nl"></div>
+<div id="resWhy" class="rbox"></div>
+<h3 style="margin-top:18px">GRAFIK PER FILE · ARAHKAN / KETUK GRAFIK</h3>
+<div id="fc"></div>
+<h3>DATA NADA GABUNGAN</h3><div class="tw" id="tn"></div>
+<p style="font-size:12px;color:var(--mut,#10286b99)">Support/unsupport adalah perkiraan dari sinyal (kejernihan nada, kekuatan suara, kestabilan). Resonance dari energi di 2,5–3,5 kHz, jadi bisa kosong. Aku tidak mendengar audionya.</p>
+</div></div>
+</main>
+
+<div id="ts"></div></div>
+<script>
+const GEN=()=>{try{return localStorage.getItem('vt11_g')}catch(e){return null}},OF=()=>GEN()==='f'?5:0;
+// Daftar nama nada MIDI dan helper ambil elemen DOM
+const N=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"],nm=m=>{const r=Math.round(m);return isNaN(r)?'-':N[((r%12)+12)%12]+(Math.floor(r/12)-1)},$=id=>document.getElementById(id);
+
+// Format nada fleksibel: jika nilai desimal berada di antara dua semitone (mis. kurang jelas/transisi),
+// tampilkan sebagai "Eb3/E3" atau "F4/F#4"
+function fmtFlexNote(v){
+  if(typeof v!=='number'||isNaN(v))return '-';
+  const lo=Math.floor(v),frac=v-lo;
+  if(frac>=0.25&&frac<=0.75)return `${nm(lo)}/${nm(lo+1)}`;
+  return nm(Math.round(v));
+}
+
+// Nilai awal / default profil vokal (bisa berubah realtime dan direset lewat "Retest my range")
+const DEF_D={
+  name:'@Penyanyi',
+  type:'Belum ditentukan',
+  low:47,
+  high:66,
+  lowLabel:'',
+  highLabel:'',
+  avgHigh:'Undeveloped',
+  tier:'-',
+  hasAnalyzed:false,
+  tags:[]
+};
+
+const D=JSON.parse(JSON.stringify(DEF_D));
+const ls=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},sl=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let tt;const toast=t=>{const e=$('ts');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+
+// Muat data tersimpan dengan aman
+let NSV={};
+try{NSV=JSON.parse(ls('vt2_ns','{}'))||{}}catch(e){NSV={}}
+try{
+  const savedD=JSON.parse(ls('vt2_d','{}'));
+  if(savedD&&typeof savedD==='object'){
+    Object.assign(D,savedD);
+    D.type='Belum ditentukan';
+  }
+}catch(e){}
+
+// Riwayat analisis agar "About your voice" dan profil terbaik mengacu pada History #1 sebagai batas utama
+let HIST=[];
+try{HIST=JSON.parse(ls('vt2_hist','[]'))||[]}catch(e){HIST=[]}
+let aboutTick=Number(ls('vt2_about_tick','0'))||0;
+
+// Bagian profil & foto
+const nI=$('nm');nI.value=ls('vt2_n',D.name);
+const ini=()=>{$('avt').textContent=(nI.value.replace('@','').trim()[0]||'?').toUpperCase()};
+ini();
+nI.oninput=ini;
+nI.onchange=()=>sl('vt2_n',nI.value);
+
+const pic=ls('vt2_p','');
+if(pic){$('avi').src=pic;$('avt').style.display='none'}
+$('pf').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  const im=new Image();
+  im.onload=()=>{
+    try{
+      const c=document.createElement('canvas'),s=Math.min(im.width,im.height);
+      c.width=c.height=192;
+      c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,192,192);
+      const u=c.toDataURL('image/jpeg',.82);
+      $('avi').src=u;$('avt').style.display='none';sl('vt2_p',u);
+    }catch(err){toast('Gagal memuat foto')}
+  };
+  im.src=URL.createObjectURL(f);
+};
+
+// Format label average nada tinggi secara realtime
+function formatHighAverage(avgHighLabel, topMidi, hasAnalyzed, t){
+  // Label High selalu mengikuti tier supaya tidak bertentangan
+  if(hasAnalyzed&&t&&t!=='-'){
+    let sub='';
+    try{const h=[...HIST].reverse().find(h=>h.tier===t),i=TI.findIndex(x=>x[0]===t);
+      if(h&&i>=0){const f=TI[i][1],c=TI[i+1]?TI[i+1][1]:100,q=(h.score-f)/(c-f);sub='('+(q<.34?'Low':q<.67?'Mid':'High')+') '}}catch(e){}
+    return sub+({F:'Weak',D:'Weak–Average',C:'Average',B:'Good',A:'Strong',S:'Strong'})[t[0]];
+  }
+  if(!hasAnalyzed||!avgHighLabel||avgHighLabel==='Undeveloped')return 'Undeveloped';
+  if(avgHighLabel==='Weak'||avgHighLabel==='Weak–Average'||avgHighLabel==='Weak-Average'){
+    return '(High) Weak-Average';
+  }
+  const topName=typeof topMidi==='number'&&!isNaN(topMidi)?nm(Math.round(topMidi)):'';
+  if(topName&&(avgHighLabel==='Good'||avgHighLabel==='Strong')){
+    return `(High) ${topName}`;
+  }
+  return `(High) ${avgHighLabel}`;
+}
+
+// Hitung profil terbaik dari gabungan History #2 ke atas, dengan History #1 sebagai batas utama (baseline)
+
+// Render chip di bagian atas secara realtime
+let span=D.high-D.low;
+function chipsR(){
+  span=D.high-D.low;
+  const highDisplay=formatHighAverage(D.avgHigh,D.topMidi,D.hasAnalyzed,D.tier);
+  const tierDisplay=D.hasAnalyzed&&D.tier&&D.tier!=='-'?`Tier ${D.tier}`:'Tier -';
+  const hasHistory=D.hasAnalyzed||HIST.length>0;
+  const loTxt=D.lowLabel||nm(D.low);
+  const hiTxt=D.highLabel||nm(D.high);
+  const rangeDisplay=hasHistory?`🎼 ${loTxt} ~ ${hiTxt} · ${(span/12).toFixed(1)} oct`:'🎼 N/A';
+  $('chips').innerHTML=
+    `<span class="chip">〰 ${D.type}</span>`+
+    `<span class="chip s" id="rc">${rangeDisplay}</span>`+
+    `<span class="chip" id="hc">${highDisplay}</span>`+
+    `<span class="chip t" id="tcc">${tierDisplay}</span>`;
+  $('rc').onclick=()=>$('pl').scrollIntoView({behavior:'smooth',block:'center'});
+}
+chipsR();
+
+// Navigasi tab
+$('tabs').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));
+  document.querySelectorAll('.pn').forEach(p=>p.classList.toggle('on',p.id=='p-'+b.dataset.t));
+};
+
+// Render piano rentang rendah & tinggi
+const keys={},W=[0,2,4,5,7,9,11];
+function build(el,m0,role,anc){
+  const w=100/7,ir=m=>role=='low'?m>=D.low:m<=D.high;
+  let h='<div class="kb">';
+  W.forEach(o=>{const m=m0+o;h+=`<div class="k w2${ir(m)?' ir':''}${m==anc?' an':''}" data-m="${m}" style="width:${w}%"></div>`});
+  [1,3,6,8,10].forEach(o=>{const m=m0+o;h+=`<div class="k b2${m==anc?' an':''}" data-m="${m}" style="left:${(W.indexOf(o-1)+1)*w-w*.3}%;width:${w*.6}%"></div>`});
+  const ao=anc-m0,cx=W.includes(ao)?(W.indexOf(ao)+.5)*w:(W.indexOf(ao-1)+1)*w;
+  el.innerHTML=h+`</div><div class="bw"><div class="bd ${role}" style="left:${cx}%"><i>${nm(anc)}</i><small>${role=='low'?'Low':'High'}</small></div></div>`;
+  el.querySelectorAll('.k').forEach(k=>(keys[k.dataset.m]=keys[k.dataset.m]||[]).push(k));
+}
+function pianosR(){
+  for(const k in keys)delete keys[k];
+  const o1=Math.floor(D.low/12)*12,o2=Math.floor(D.high/12)*12;
+  build($('pl'),o1,'low',D.low);
+  build($('ph'),o2,'high',D.high);
+  $('cnt').textContent='+'+Math.max(0,o2-D.low-1)+' Notes';
+  stripR(o1,o2);
+}
+
+// Sintesis suara piano sederhana dengan Web Audio API
+let AC;const V={};
+function on(m){
+  AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  if(AC.state=='suspended')AC.resume();
+  off(m);
+  const t=AC.currentTime,a=AC.createOscillator(),b=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+  a.type='triangle';b.type='sine';a.frequency.value=b.frequency.value=440*2**((m-69)/12);
+  f.type='lowpass';f.frequency.value=2400;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.12,t+.7);
+  a.connect(f);b.connect(f);f.connect(g);g.connect(AC.destination);
+  a.start();b.start();V[m]=[a,b,g];
+}
+function off(m){
+  const v=V[m];if(!v)return;
+  const t=AC.currentTime;
+  v[2].gain.cancelScheduledValues(t);v[2].gain.setTargetAtTime(0,t,.07);
+  v[0].stop(t+.4);v[1].stop(t+.4);delete V[m];
+}
+const lit=(m,x)=>(keys[m]||[]).forEach(k=>k.classList.toggle('on',x));
+let nt;
+const dn=m=>{on(m);lit(m,1);const e=$('np');e.textContent='♪ '+nm(m)+' · '+Math.round(440*2**((m-69)/12))+' Hz';e.classList.add('on');clearTimeout(nt)};
+const up=m=>{off(m);lit(m,0);nt=setTimeout(()=>$('np').classList.remove('on'),700)};
+const act=new Map(),hit=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),k=el&&el.closest&&el.closest('.k');return k?+k.dataset.m:null};
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('.k');if(!k)return;e.preventDefault();const m=+k.dataset.m;act.set(e.pointerId,m);dn(m)});
+document.addEventListener('pointermove',e=>{if(!act.has(e.pointerId))return;const m=hit(e),p=act.get(e.pointerId);if(m!=null&&m!==p){up(p);dn(m);act.set(e.pointerId,m)}});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(act.has(e.pointerId)){up(act.get(e.pointerId));act.delete(e.pointerId)}}));
+
+// Nada melayang interaktif pada banner
+[[8,18,60],[24,52,64],[44,12,67],[62,48,71],[80,16,74],[90,56,69]].forEach(([x,y,m],i)=>{
+  const s=document.createElement('span');s.className='nt';s.textContent=i%2?'♫':'♪';
+  s.style.cssText=`left:${x}%;top:${y}px;animation-delay:${i*.45}s`;
+  s.onpointerdown=e=>{e.stopPropagation();dn(m);setTimeout(()=>up(m),450)};
+  $('ban').appendChild(s);
+});
+
+// Pemutar sapuan rentang nada
+let run=0;const PB=$('play');
+PB.onclick=()=>{
+  if(run){run++;PB.textContent='▶';return}
+  const id=++run;PB.textContent='■';let m=D.low;
+  (function step(){
+    if(run!==id||m>D.high){up(m-1);run=0;PB.textContent='▶';$('thl').textContent='';return}
+    if(m>D.low)up(m-1);dn(m);
+    $('th').style.left=`calc(${(m-D.low)/span*100}% - ${(m-D.low)/span*16}px)`;
+    $('thl').textContent=nm(m);m++;setTimeout(step,240);
+  })();
+};
+
+// Tombol "Retest my range": mereset semua hasil analisis & data profil vokal ke kondisi awal
+$('rt').onclick=()=>{
+  try{
+    localStorage.removeItem('vt2_d');
+    localStorage.removeItem('vt2_ns');
+    localStorage.removeItem('vt2_ai');
+    localStorage.removeItem('vt2_hist');
+    localStorage.removeItem('vt2_about_tick');
+  }catch(e){}
+  Object.assign(D,JSON.parse(JSON.stringify(DEF_D)));
+  NSV={};
+  HIST=[];
+  aboutTick=0;
+  R=[];
+  S=null;
+  $('res').style.display='none';
+  $('ai').style.display='none';
+  $('st').textContent='';
+  $('gs').textContent='';
+  $('vp').textContent='Isi tentang suaraku berdasarkan apa yang didengar. Teks ini akan terisi oleh Gemini setelah rekamanmu dianalisis.';
+  $('sk').style.display='block';
+  $('tgn').textContent='Biru = bagus · merah = belum bagus · isi tag masih contoh';
+  renderHistoryTab();
+  chipsR();
+  pianosR();
+  tagsR();
+  toast('Semua hasil direset. Siap retest ulang!');
+};
+
+// Tombol bagikan rentang vokal
+$('sh').onclick=async()=>{
+  const highDisplay=formatHighAverage(D.avgHigh,D.topMidi,D.hasAnalyzed,D.tier);
+  const t=`Vocal range-ku: ${D.lowLabel||nm(D.low)} ~ ${D.highLabel||nm(D.high)} · ${(span/12).toFixed(1)} oct (${D.type} · ${highDisplay} · Tier ${D.tier})`;
+  try{
+    if(navigator.share){await navigator.share({text:t})}
+    else{await navigator.clipboard.writeText(t);toast('Disalin ke clipboard')}
+  }catch(e){toast('Dibatalkan')}
+};
+
+// Render tag karakteristik suara
+function tagsR(){
+  $('tg').innerHTML=D.tags.map((x,i)=>`<button class="t ${x.ok?'ok':'no'}" data-i="${i}">${x.t}<u>i</u></button>`).join('');
+  open=-1;$('td').style.display='none';
+}
+let open=-1;
+$('tg').onclick=e=>{
+  const b=e.target.closest('.t');if(!b)return;
+  const i=+b.dataset.i,d=$('td'),x=D.tags[i];
+  document.querySelectorAll('.t').forEach(y=>y.classList.remove('sel'));
+  if(open===i){d.style.display='none';open=-1;return}
+  open=i;b.classList.add('sel');d.style.display='block';
+  d.innerHTML='<b>'+x.t+'</b><br>'+x.d;
+};
+
+// Render tab "Your History" berdasarkan rekaman riwayat analisis
+function renderHistoryTab(){
+  const el=$('p-h');
+  if(!HIST.length){
+    el.innerHTML='<div class="em"><big>📈</big><h2>Your History</h2>Belum ada riwayat. Progres harianmu muncul di sini setelah analisis ditambahkan.</div>';
+    return;
+  }
+  el.innerHTML='<h2>Your History</h2>'+HIST.slice().reverse().map((h,idx)=>{
+    const num=HIST.length-idx;
+    const isBase=num===1;
+    return `
+    <div class="fcard">
+      <div class="fh"><b>#${num}${isBase?' · Batas Utama':''} · ${h.date}</b><span>Tier ${h.tier} (${Math.round(h.score)})</span></div>
+      <div class="pills">Range: <b>${h.range}</b> · High: <b>${h.highLabel}</b> · Support: <b>${h.supportPct}%</b></div>
+      <div style="font-size:12px;color:#10286bcc">File: ${h.files.join(', ')}</div>
+    </div>`;
+  }).join('');
+}
+renderHistoryTab();
+
+// ===== MESIN ANALISIS AUDIO & PITCH (YIN + RING/RESONANCE) =====
+let R=[],S=null;
+const TI=[["F",0],["F+",15],["D-",28],["D",38],["D+",48],["C-",58],["C",66],["C+",73],["B-",79],["B",84],["B+",88],["A-",91],["A",94],["A+",97],["S",99]];
+const tier=v=>TI.filter(t=>v>=t[1]).pop()[0];
+const tierIdx=t=>Math.max(0,TI.findIndex(x=>x[0]===t));
+const cl=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
+const pct=(a,p)=>a[Math.min(a.length-1,Math.floor(p*(a.length-1)))];
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const lab=x=>x<30?'Weak':x<50?'Weak–Average':x<68?'Average':x<85?'Good':'Strong';
+const ST=['Unsupport','Support','Resonance'],WY=['—','Berudara','Pelan/menghilang','Goyang'],SC=['#ffffff','#5ee0a0','#b48cff','#ff5a5f'],VI={uns:0,sup:1,res:2,str:3};
+const ver=o=>(o.x||0)/o.n>=.3?'str':o.r/o.n>=.5?'res':o.s/o.n>=.5?'sup':'uns';
+const prog=t=>{$('st').textContent=t};
+
+// Deteksi pitch fundamental menggunakan algoritma YIN
+function yin(b,sr){
+  const W=512,T=Math.floor(sr/70),minLag=Math.floor(sr/(GEN()==='f'?1100:700)),d=new Float32Array(T);
+  for(let t=1;t<T;t++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
+  let r=0;for(let t=1;t<T;t++){r+=d[t];d[t]=r?d[t]*t/r:1}
+  for(let t=minLag;t<T-1;t++){
+    if(d[t]<.16){
+      while(t+1<T-1&&d[t+1]<d[t])t++;
+      const a=d[t-1],c=d[t],e=d[t+1],q=a-2*c+e;
+      return[sr/(t+(q?(a-e)/(2*q):0)),c];
+    }
+  }
+  return null;
+}
+
+// Menghitung energi formant/singer's ring di sekitar 2.6–3.5 kHz relatif terhadap total energi frame
+function ring(u,sr){
+  let s=0;for(let i=0;i<512;i++)s+=u[i]*u[i];
+  if(!s)return -99;
+  let p=0;
+  for(const f of[2600,2900,3200,3500]){
+    const w=2*Math.cos(2*Math.PI*f/sr);
+    let a=0,b=0;
+    for(let i=0;i<512;i++){const c=u[i]+w*a-b;b=a;a=c}
+    p+=a*a+b*b-w*a*b;
+  }
+  return 10*Math.log10(p/4/s+1e-12);
+}
+
+async function analyze(file,i,n){
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const au=await ctx.decodeAudioData(await file.arrayBuffer());
+  ctx.close();
+  const ch=au.getChannelData(0),f=Math.max(1,Math.round(au.sampleRate/16000)),sr=au.sampleRate/f,len=Math.floor(ch.length/f),x=new Float32Array(len);
+  for(let k=0;k<len;k++){let s=0;for(let j=0;j<f;j++)s+=ch[k*f+j];x[k]=s/f}
+  const hop=Math.round(sr*.02),L=512+Math.floor(sr/70),F=[];let pk=0;
+  for(let p=0;p+L<len;p+=hop){let e=0;for(let k=0;k<512;k++)e+=x[p+k]*x[p+k];e=Math.sqrt(e/512);pk=Math.max(pk,e);F.push({p,e})}
+  const m=[],cq=[],rg=[];
+  for(let k=0;k<F.length;k++){
+    let v=NaN,c=1,r=-99;
+    if(F[k].e>Math.max(.008,pk*.06)){
+      const y=yin(x.subarray(F[k].p,F[k].p+L),sr);
+      const cand=y?69+12*Math.log2(y[0]/440):NaN;
+      if(cand>=(GEN()==='f'?50:40)&&cand<=(GEN()==='f'?84:76)&&(au.duration<90||y[1]<=.12)){v=cand;c=y[1];r=ring(x.subarray(F[k].p,F[k].p+512),sr)}
+    }
+    m.push(v);cq.push(c);rg.push(r);
+    if(k%150==0){prog(`Menganalisis ${file.name} (${i+1}/${n}) ${Math.round(k/F.length*100)}%`);await new Promise(q=>setTimeout(q))}
+  }
+  const med=m.map((v,k)=>{
+    if(isNaN(v))return NaN;
+    const w=m.slice(Math.max(0,k-2),k+3).filter(a=>!isNaN(a)).sort((a,b)=>a-b);
+    const cur=w[w.length>>1];
+    const nb=[];for(let q=Math.max(0,k-6);q<=Math.min(m.length-1,k+6);q++)if(q!==k&&!isNaN(m[q]))nb.push(m[q]);
+    if(nb.length>=3){nb.sort((a,b)=>a-b);if(cur-nb[nb.length>>1]>=10)return NaN}
+    return cur;
+  });
+  for(let k=0;k<med.length;){if(isNaN(med[k])){k++;continue}let j=k;while(j<med.length&&!isNaN(med[j]))j++;if(j-k<4)for(let q=k;q<j;q++)med[q]=NaN;k=j}
+  // buang nada hantu: nada tinggi wajib stabil >=0,3 dtk dan bukan harmonik nada yang lebih rendah
+  const HIGH=GEN()==='f'?81:72;
+  for(let k=0;k<med.length;){
+    if(!(med[k]>=HIGH-.5)){k++;continue}
+    let j=k;while(j+1<med.length&&med[j+1]>=HIGH-.5&&Math.abs(med[j+1]-med[j])<.8)j++;
+    const around=med.slice(Math.max(0,k-25),j+26).filter(v=>v<HIGH-6);
+    const harm=around.some(v=>[12,19.02,24].some(h=>Math.abs(med[k]-v-h)<.7));
+    if(j-k+1<15||harm)for(let q=k;q<=j;q++){med[q]=NaN;m[q]=NaN}
+    k=j+1;
+  }
+  for(let k=0;k<m.length;k++)if(m[k]>=HIGH-.5&&isNaN(med[k]))m[k]=NaN;
+  const dB=F.map(a=>20*Math.log10(a.e/pk+1e-9)),raw=[],why=[];
+  for(let k=0;k<med.length;k++){
+    if(isNaN(med[k])){raw.push(NaN);why.push(0);continue}
+    const w=[];for(let q=Math.max(0,k-4);q<=Math.min(med.length-1,k+4);q++)if(!isNaN(med[q]))w.push(med[q]);w.sort((a,b)=>a-b);
+    const dev=Math.abs(med[k]-w[w.length>>1]),y=cq[k]>=.06?1:dB[k]<-15?2:dev>.5?3:0;
+    raw.push(y?0:1);why.push(y);
+  }
+  const st=raw.map((v,k)=>{if(isNaN(v))return NaN;let s=0,c=0;for(let q=Math.max(0,k-3);q<=Math.min(raw.length-1,k+3);q++)if(!isNaN(raw[q])){s+=raw[q];c++}return s/c>=.5?1:0});
+  const rs=[];st.forEach((v,k)=>{if(v==1)rs.push(rg[k])});rs.sort((a,b)=>a-b);
+  const rt=rs.length?Math.max(-24,pct(rs,.85),pct(rs,.5)+3):1e9;
+  st.forEach((v,k)=>{if(v==1&&rg[k]>=rt&&cq[k]<.03)st[k]=2});
+  const FR=med.map((v,k)=>({t:k*.02,v,st:st[k],why:st[k]===0?(why[k]||1):0,c:cq[k],db:dB[k],rg:rg[k]}));
+  const seg=[];
+  for(let k=0;k<med.length;){
+    if(isNaN(med[k])){k++;continue}
+    let j=k,s=med[k];
+    while(j+1<med.length&&!isNaN(med[j+1])&&Math.abs(med[j+1]-s/(j-k+1))<.7){j++;s+=med[j]}
+    if(j-k+1>=13){const a=med.slice(k,j+1),mu=avg(a);seg.push({m:mu,d:a.length*.02,sd:Math.sqrt(avg(a.map(y=>(y-mu)**2)))*100})}
+    k=j+1;
+  }
+  return{name:file.name,dur:au.duration,med,seg,FR,x,sr,raw:m,rt,url:URL.createObjectURL(file)};
+}
+
+// Ringkasan skor & Tier ketat berbasis riwayat analisis
+function summarize(){
+  const male=GEN()!=='f',off=male?0:9,v=R.flatMap(r=>r.med.filter(a=>!isNaN(a))).sort((a,b)=>a-b);
+  if(v.length<20)return null;
+  const P=p=>pct(v,p),all=R.flatMap(r=>r.seg),ss=all.filter(s=>s.d>=.5),top=ss.length?Math.max(...ss.map(s=>s.m)):P(.95);
+  const sds=(ss.length?ss:all).map(s=>s.sd).sort((a,b)=>a-b),sd=sds.length?pct(sds,.5):25;
+  const tp=R.map(r=>{const a=r.med.filter(y=>!isNaN(y)).sort((p,q)=>p-q);return a.length?pct(a,.95):NaN}).filter(y=>!isNaN(y));
+  const sp=tp.length>1?Math.sqrt(avg(tp.map(y=>(y-avg(tp))**2))):0;
+  const allFR=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v)));
+  const supRatio=allFR.length?allFR.filter(f=>f.st>=1).length/allFR.length:0;
+  const sc={
+    range:cl((P(.95)-P(.05))/32*100),
+    reach:cl((top-off-56)/26*100),
+    stab:cl(100-(sd-4)*4.2),
+    cons:cl(100-sp*18),
+    low:cl((64+off-P(.05))/18*100),
+    sup:cl(supRatio*100)
+  };
+  let score=sc.range*.2 + sc.reach*.2 + sc.stab*.2 + sc.cons*.1 + sc.low*.05 + sc.sup*.25;
+  if(sd>22)score-=8;
+  if(supRatio<.5)score-=10;
+  score=cl(score,0,100);
+  let finalTier=tier(score);
+  if(HIST.length>0){
+    const prev=HIST[HIST.length-1];
+    const prevIdx=tierIdx(prev.tier);
+    const currIdx=tierIdx(finalTier);
+    const diff=score-prev.score;
+    if(currIdx>prevIdx && diff<4){
+      finalTier=prev.tier;
+    }else if(currIdx<prevIdx && diff>-3){
+      finalTier=TI[currIdx][0];
+    }
+  }
+  const c=P(.5);
+  const type='Belum ditentukan';
+  const hq=v.length<40?"Undeveloped":sc.reach<30?"Weak":sc.reach<50?"Weak–Average":sc.reach<68?"Average":sc.reach<85?"Good":"Strong";
+  const hist=new Array(128).fill(0);v.forEach(y=>hist[Math.round(y)]++);
+  return{sc,score,tier:finalTier,type,hq,top,sd,lo:P(.05),hi:P(.95),p5:P(.05),p95:P(.95),p50:c,mn:P(.01),mx:P(.99),hist};
+}
+
+function stats(files){
+  const T={};
+  files.forEach(r=>r.FR.forEach(f=>{
+    if(isNaN(f.v))return;
+    const m=Math.round(f.v),o=T[m]=T[m]||{n:0,s:0,r:0,c:0,d:0,dv:0,rgSum:0};
+    o.n++;if(f.why==4)o.x=(o.x||0)+1;if(f.st>=1)o.s++;if(f.st==2)o.r++;o.c+=1-f.c;o.d+=f.db;o.dv+=Math.abs((f.v-m)*100);o.rgSum+=f.rg;
+  }));
+  return T;
+}
+
+function noteT(T){
+  const ks=Object.keys(T).map(Number).filter(m=>T[m].n>=5).sort((a,b)=>a-b);
+  if(!ks.length)return'<p style="padding:8px">Belum ada data.</p>';
+  return'<table><tr><th>Nada</th><th>Durasi</th><th>Support</th><th>Reson.</th><th>Jernih</th><th>dB</th><th>Meleset</th><th>Hasil</th></tr>'+
+    ks.map(m=>{
+      const o=T[m],v=ver(o);
+      return`<tr><td><b>${nm(m)}</b></td><td>${(o.n*.02).toFixed(1)}s</td><td>${Math.round(o.s/o.n*100)}%</td><td>${Math.round(o.r/o.n*100)}%</td><td>${Math.round(o.c/o.n*100)}%</td><td>${(o.d/o.n).toFixed(0)}</td><td>${Math.round(o.dv/o.n)}c</td><td><i class="dt" style="background:${SC[VI[v]]}"></i>${ST[VI[v]]}</td></tr>`;
+    }).join('')+'</table>';
+}
+
+function runsT(r){
+  const FR=r.FR,key=f=>isNaN(f.v)?'x':f.st+'-'+f.why,Q=[];let s=0;
+  for(let i=1;i<=FR.length;i++)if(i==FR.length||key(FR[i])!=key(FR[s])){if(key(FR[s])!='x'&&i-s>=5)Q.push([s,i-1]);s=i}
+  if(!Q.length)return'<p style="padding:8px">Belum ada segmen.</p>';
+  return'<table><tr><th>Waktu</th><th>Dur</th><th>Nada</th><th>Status</th><th>Alasan</th><th>Jernih</th><th>dB</th><th>Goyang</th></tr>'+
+    Q.map(([a,b])=>{
+      const q=FR.slice(a,b+1),v=q.map(f=>f.v),md=avg(v),mn=Math.min(...v),mx=Math.max(...v),f0=q[0];
+      return`<tr><td>${FR[a].t.toFixed(1)}–${(FR[b].t+.02).toFixed(1)}s</td><td>${((b-a+1)*.02).toFixed(1)}s</td><td><b>${nm(Math.round(md))}</b>${mx-mn>=1?` <small>(${nm(Math.round(mn))}–${nm(Math.round(mx))})</small>`:''}</td><td><i class="dt" style="background:${f0.why==4?SC[3]:SC[f0.st]}"></i>${f0.why==4?'Strained':ST[f0.st]}</td><td>${WY[f0.why]}</td><td>${Math.round(avg(q.map(f=>1-f.c))*100)}%</td><td>${avg(q.map(f=>f.db)).toFixed(0)}</td><td>${Math.round(Math.sqrt(avg(v.map(y=>(y-md)**2)))*100)}c</td></tr>`;
+    }).join('')+'</table>';
+}
+
+function card(r){
+  const el=document.createElement('div');el.className='fcard';
+  const fr=r.FR.filter(f=>!isNaN(f.v)),n=fr.length||1,sp=fr.filter(f=>f.st>=1).length/n*100,rp=fr.filter(f=>f.st==2).length/n*100;
+  const avgRg=fr.length?(avg(fr.map(f=>f.rg))).toFixed(1):'-99.0';
+  const thrText=r.rt<1e8?r.rt.toFixed(1)+' dB':'belum tercapai';
+  el.innerHTML=
+    `<div class="fh"><b>${r.name}</b><span>${r.dur.toFixed(0)} dtk</span></div>`+
+    `<div class="pills"><i style="background:#5ee0a0"></i>Support ${sp.toFixed(0)}%<i style="background:#fff;border:1.5px solid #102a6b"></i>Unsupport ${(100-sp).toFixed(0)}%<i style="background:#b48cff"></i>Resonance ${rp.toFixed(0)}%</div>`+
+    `<div class="rbox"><b>Kenapa Resonance ${rp.toFixed(0)}%?</b> Resonance dihitung dari energi pita frekuensi <b>2,5–3,5 kHz</b> (area <i>singer's ring</i>/ring) pada frame yang sudah tersupport (kejernihan cukup tinggi) dan melewati ambang batas file ini (<b>${thrText}</b>; rata-rata energi pita ini di file: <b>${avgRg} dB</b>). ${rp<10?'Kalau persentasenya kecil/kosong, biasanya suara masih fokus di register tengah/bawah, vokalnya lebih tertutup/gelap, atau rekaman memakai efek/ruang yang meredam puncak 2,5–3,5 kHz.':'Artinya ada bagian nada yang punya fokus energi tinggi di 2,5–3,5 kHz dengan pitch yang cukup stabil.'}</div>`+
+    `<div class="gw"><canvas></canvas><div class="tip"></div></div>`+
+    `<audio controls src="${r.url}"></audio>`+
+    `<details><summary>Tabel segmen (waktu, nada, status, alasan)</summary><div class="tw">${runsT(r)}</div></details>`+
+    `<details><summary>Tabel nada file ini</summary><div class="tw">${noteT(stats([r]))}</div></details>`;
+  const cv=el.querySelector('canvas'),tp=el.querySelector('.tip'),au=el.querySelector('audio'),vs=fr.map(f=>f.v),a=vs.length?Math.floor(Math.min(...vs))-1:57,z=vs.length?Math.ceil(Math.max(...vs))+1:72;
+  let hv=-1,hov=false;
+  const showTip=(i,px)=>{
+    if(i<0||!r.FR[i]||isNaN(r.FR[i].v)){tp.style.display='none';return}
+    const f=r.FR[i],w=cv.clientWidth||300;
+    tp.innerHTML=`<b>${f.t.toFixed(2)} dtk · ${nm(Math.round(f.v))}</b><br><span style="color:${f.why==4?'#d93a40':f.st==2?'#8a5cf0':f.st?'#0a8a55':'#6b7390'}">●</span> ${f.why==4?'Strained':ST[f.st]+(f.st?'':' · '+WY[f.why])}<br>Jernih ${Math.round((1-f.c)*100)}% · ${f.db.toFixed(0)} dB · 3kHz ${f.rg.toFixed(0)}dB`;
+    tp.style.display='block';
+    tp.style.left=Math.max(4,Math.min(px+12,w-175))+'px';
+    tp.style.top='6px';
+  };
+  const nearestAt=i=>{
+    for(let d=0;d<=6;d++)for(const j of[i-d,i+d])if(r.FR[j]&&!isNaN(r.FR[j].v))return j;
+    return -1;
+  };
+  const draw=()=>{
+    const w=cv.clientWidth||300,H=170,dp=devicePixelRatio||1;cv.width=w*dp;cv.height=H*dp;
+    const x=cv.getContext('2d');x.scale(dp,dp);x.font='10px system-ui';
+    const Y=v=>H-8-(v-a)/(z-a)*(H-16),X=i=>34+i/r.FR.length*(w-40);
+    for(let m=a;m<=z;m++)if([0,4,7].includes(m%12)){
+      x.strokeStyle=m%12==0?'#5990c055':'#5990c022';x.beginPath();x.moveTo(30,Y(m));x.lineTo(w,Y(m));x.stroke();
+      x.fillStyle='#fcedd3aa';x.fillText(nm(m),2,Y(m)+3);
+    }
+    r.FR.forEach((f,i)=>{if(isNaN(f.v))return;x.fillStyle=(f.why==4?'#ff5a5f':SC[f.st]);x.fillRect(X(i)-1.5,Y(f.v)-1.5,3,3)});
+    if(au.duration){x.fillStyle='#5990c0';x.fillRect(34+au.currentTime/au.duration*(w-40),0,1.5,H)}
+    if(hv>=0&&r.FR[hv]&&!isNaN(r.FR[hv].v)){
+      const f=r.FR[hv];x.strokeStyle='#fcedd3';x.lineWidth=1;x.beginPath();x.moveTo(X(hv),0);x.lineTo(X(hv),H);x.stroke();
+      x.strokeStyle=(f.why==4?'#ff5a5f':SC[f.st]);x.lineWidth=2;x.beginPath();x.arc(X(hv),Y(f.v),6,0,7);x.stroke();
+    }
+  };
+  const idx=e=>nearestAt(Math.round((e.offsetX-34)/(cv.clientWidth-40)*r.FR.length));
+  const syncPlayTip=()=>{
+    if(hov||!au.duration)return;
+    const i=nearestAt(Math.round(au.currentTime/au.duration*r.FR.length));
+    hv=i;draw();
+    if(i>=0)showTip(i,34+au.currentTime/au.duration*((cv.clientWidth||300)-40));
+    else tp.style.display='none';
+  };
+  cv.onpointermove=e=>{
+    hov=true;const i=idx(e);hv=i;draw();
+    showTip(i,e.offsetX);
+  };
+  cv.onpointerleave=()=>{hov=false;if(!au.paused){syncPlayTip()}else{hv=-1;tp.style.display='none';draw()}};
+  cv.onclick=e=>{const i=idx(e);if(au.duration&&i>=0){au.currentTime=Math.min(au.duration-.05,r.FR[i].t);au.play()}};
+  au.ontimeupdate=syncPlayTip;
+  au.onplay=syncPlayTip;
+  au.onseeked=syncPlayTip;
+  au.onended=()=>{if(!hov){hv=-1;tp.style.display='none';draw()}};
+  au.onloadedmetadata=draw;setTimeout(draw,0);return el;
+}
+
+function stripR(o1,o2){
+  const el=$('sm');if(!el)return;
+  if(!Object.keys(NSV).length){el.innerHTML='';return}
+  const oc=Math.round((o2-o1)/12)+1,w=100/(7*oc),B=[1,3,6,8,10],u=m=>({sup:1,uns:2,res:3,str:4})[NSV[m]]||0,ws=[];
+  for(let m=o1;m<o1+12*oc;m++)if(!B.includes(m%12))ws.push(m);
+  let h='<div class="kb">';
+  ws.forEach(m=>h+=`<div class="k w2 u${u(m)}" data-m="${m}" style="width:${w}%"></div>`);
+  for(let m=o1;m<o1+12*oc;m++)if(B.includes(m%12))h+=`<div class="k b2 u${u(m)}" data-m="${m}" style="left:${(ws.indexOf(m-1)+1)*w-w*.3}%;width:${w*.6}%"></div>`;
+  el.innerHTML=h+'</div>';
+  el.querySelectorAll('.k').forEach(k=>(keys[k.dataset.m]=keys[k.dataset.m]||[]).push(k));
+}
+
+function renderResonanceExplanation(T,allFrames){
+  const resNotes=Object.keys(NSV).filter(m=>NSV[m]=='res').sort((a,b)=>a-b).map(m=>nm(+m));
+  const totalF=allFrames.length||1;
+  const resF=allFrames.filter(f=>f.st==2).length;
+  const pctRes=(resF/totalF*100).toFixed(1);
+  const avgAllRg=allFrames.length?(avg(allFrames.map(f=>f.rg))).toFixed(1):'-99.0';
+  $('resWhy').innerHTML=
+    `<b>Penjelasan Resonance pada Data File (${pctRes}% frame terdeteksi):</b><br>`+
+    `1. <b>Cara terdeteksi:</b> Sistem mengukur kepadatan energi di pita <b>2,5–3,5 kHz</b> (2600–3500 Hz) pada tiap frame 20 ms yang sudah berstatus <i>Support</i> (pitch stabil & jernih). Rata-rata energi pita ini di seluruh rekaman: <b>${avgAllRg} dB</b>.<br>`+
+    `2. <b>Nada resonance terdeteksi:</b> <b>${resNotes.length?resNotes.join(', '):'Belum ada nada yang menembus ambang resonance'}</b>.<br>`+
+    `3. <b>Kenapa bisa rendah atau kosong?</b> Suara yang ringan/heady atau rekaman dengan ruangan/mic yang kurang menangkap frekuensi atas membuat energi 2,5–3,5 kHz tidak menonjol dibanding nada tengah/bawah. Bukan berarti suaramu jelek—cukup tandanya fokus ring/proyeksi frekuensi tinggi belum dominan di rekaman tersebut.`;
+}
+
+
+function done(){
+  S=summarize();
+  if(!S){prog('Suara terdeteksi terlalu sedikit. Coba rekaman yang lebih jelas dan tanpa musik.');return}
+  $('res').style.display='block';
+  const T=stats(R);
+  NSV={};
+  Object.keys(T).forEach(m=>{if(T[m].n>=5)NSV[m]=ver(T[m])});
+
+  const all=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v))),n=all.length||1,sp=all.filter(f=>f.st>=1).length/n*100;
+  const highDisp=formatHighAverage(S.hq,S.top,true,S.tier);
+  const curLow=Math.round(S.lo);
+  const curHigh=Math.round(S.hi);
+  const curLowLabel=fmtFlexNote(S.lo);
+  const curHighLabel=fmtFlexNote(S.hi);
+
+  // Simpan sesi ini ke riwayat analisis (HIST) beserta nilai MIDI & label fleksibelnya
+  HIST.push({
+    date:new Date().toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),
+    range:curLowLabel+' ~ '+curHighLabel,
+    lowMidi:curLow,
+    highMidi:curHigh,
+    lowLabel:curLowLabel,
+    highLabelText:curHighLabel,
+    rawHigh:S.hq,
+    highLabel:highDisp,
+    topMidi:Math.round(S.top),
+    tier:S.tier,
+    score:S.score,
+    supportPct:sp.toFixed(0),
+    sdCent:S.sd.toFixed(0),
+    files:R.map(r=>r.name)
+  });
+  if(HIST.length>15)HIST=HIST.slice(-15);
+  sl('vt2_hist',JSON.stringify(HIST));
+  renderHistoryTab();
+
+  // Hitung profil terbaik dari gabungan sesi #2 ke atas, mengacu pada History #1 sebagai batas utama
+  const best=calcBestProfile();
+  const bestLo=best?best.low:curLow;
+  const bestHi=best?best.high:curHigh;
+  const srcLo=(bestLo===curLow)?curLowLabel:nm(bestLo);
+  const srcHi=(bestHi===curHigh)?curHighLabel:nm(bestHi);
+  Object.assign(D,{
+    type:'Belum ditentukan',
+    low:bestLo,
+    high:bestHi,
+    lowLabel:srcLo,
+    highLabel:srcHi,
+    avgHigh:best?best.avgHigh:S.hq,
+    topMidi:best?best.topMidi:Math.round(S.top),
+    tier:best?best.tier:S.tier,
+    hasAnalyzed:true
+  });
+
+  sl('vt2_d',JSON.stringify(D));
+  sl('vt2_ns',JSON.stringify(NSV));
+
+  // Perbarui chip bagian atas & piano secara realtime
+  chipsR();
+  pianosR();
+
+  const histAbout=buildHistoricalAboutText();
+  if(histAbout&&!ls('vt2_ai','')){
+    $('vp').textContent=histAbout;
+    $('sk').style.display='none';
+  }
+
+  $('sum').innerHTML=[
+    ['Rentang terbaik',(D.lowLabel||nm(D.low))+' ~ '+(D.highLabel||nm(D.high))],
+    ['Tipe vokal','Belum ditentukan'],
+    ['Average nada tinggi',highDisp],
+    ['Nada rendah',lab(S.sc.low)],
+    ['Nada tertinggi ditahan',nm(Math.round(S.top))],
+    ['Tier sesi ini',S.tier+' ('+S.score.toFixed(0)+')'],
+    ['Support',sp.toFixed(0)+'%'],
+    ['Goyang nada tahan',S.sd.toFixed(0)+' cent']
+  ].map(k=>`<div class="sc"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+
+  const gp=v=>Object.keys(NSV).filter(m=>NSV[m]==v).sort((a,b)=>a-b).map(m=>`<span class="np ${v}">${nm(+m)}</span>`).join('')||'<span style="font-size:12px;color:var(--mut,#10286b99)">belum ada</span>';
+  $('nl').innerHTML=`<div class="ng"><b>Support</b>${gp('sup')}</div><div class="ng"><b>Unsupport</b>${gp('uns')}</div><div class="ng"><b>Resonance</b>${gp('res')}</div><div class="ng"><b>Strained</b>${gp('str')}</div>`;
+  renderResonanceExplanation(T,all);
+
+  $('fc').innerHTML='';
+  R.forEach(r=>$('fc').appendChild(card(r)));
+  $('tn').innerHTML=noteT(T);
+
+  toast(HIST.length===1?'Batas utama (#1) disimpan':'Profil diperbarui dari terbaik #2+');
+  if(gk())askAI();
+  else $('gs').textContent='Tempel API key Gemini di atas agar Gemini ikut menganalisis.';
+}
+
+async function go(files){
+  const fs=files.filter(f=>f.type.startsWith('audio')||/\.(wav|mp3|m4a|ogg)$/i.test(f.name));
+  if(!fs.length)return prog('Tidak ada file audio.');
+  R=[];
+  for(let i=0;i<fs.length;i++){
+    try{R.push(await analyze(fs[i],i,fs.length))}
+    catch(e){prog('Gagal membaca '+fs[i].name+'. Coba konversi ke .wav.')}
+  }
+  if(R.length){prog('');done()}
+}
+$('fi').onchange=e=>{const f=[...e.target.files];e.target.value='';go(f)};
+pianosR();
+
+// ===== INTEGRASI GEMINI AI =====
+const NOTE="Belum ada profil penyanyi. Jangan berasumsi soal jenis suara, genre, latar belakang, atau keluhan; nilai hanya dari rekaman.";
+const gk=()=>ls('vt_ky','').trim(),esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+
+function wav64(r,sec){
+  const n=Math.min(r.x.length,Math.floor(r.sr*sec)),sr=Math.round(r.sr),b=new DataView(new ArrayBuffer(44+n*2)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  s(0,'RIFF');b.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
+  b.setUint32(24,sr,true);b.setUint32(28,sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);s(36,'data');b.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)b.setInt16(44+i*2,cl(r.x[i],-1,1)*32767,true);
+  const u=new Uint8Array(b.buffer);let t='';
+  for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+  return btoa(t);
+}
+
+async function model(key){
+  let c=null;try{c=JSON.parse(ls('vt_mc','null'))}catch(e){}
+  if(c&&Date.now()-c.t<6048e5)return c.m;
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key}}),j=await r.json();
+    const b=(j.models||[]).filter(m=>/^models\/gemini-\d+(\.\d+)?-flash$/.test(m.name)&&(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.slice(7)).sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));
+    const m=b[0]||'gemini-flash-latest';sl('vt_mc',JSON.stringify({m,t:Date.now()}));return m;
+  }catch(e){return'gemini-flash-latest'}
+}
+
+function applyAI(o){
+  if(!o||typeof o!=='object')return;
+  if(o.about){$('vp').textContent=o.about;$('sk').style.display='none'}
+  if(Array.isArray(o.tags)&&o.tags.length){
+    D.tags=o.tags.slice(0,8).map(x=>({t:String(x.t),ok:x.ok?1:0,d:String(x.d||'')}));
+    tagsR();
+    $('tgn').textContent='Biru = bagus · merah = belum bagus · dibuat Gemini dari rekamanmu (perkiraan)';
+  }
+  if(Array.isArray(o.latihan)&&o.latihan.length){
+    const a=$('ai');a.style.display='block';
+    a.innerHTML='<h3>SARAN LATIHAN DARI GEMINI</h3><ol>'+o.latihan.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>'+(o.ringkas?`<p><b>${esc(o.ringkas)}</b></p>`:'');
+  }
+}
+
+async function askAI(){} // diganti versi ketat di bawah
+
+$('gb').onclick=askAI;
+tagsR();
+try{applyAI(JSON.parse(ls('vt2_ai','{}')))}catch(e){}
+</script><script>
+const API='https://generativelanguage.googleapis.com/v1beta/interactions';
+const post=(body,signal)=>fetch(API,{signal,method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gk()},body:JSON.stringify(body)});
+async function gem(m,url,o){
+  const b=JSON.parse(o.body),sys=b.systemInstruction||b.system_instruction;
+  const input=b.contents.flatMap(c=>c.parts).map(p=>{const d=p.inline_data||p.inlineData;return d?{type:'audio',mime_type:d.mime_type||d.mimeType,data:d.data}:{type:'text',text:p.text}});
+  const r=await post({model:m,input,store:false,...(sys?{system_instruction:sys.parts.map(p=>p.text).join('\n')}:{})},o.signal);
+  const j=await r.json().catch(()=>({}));
+  const text=(j.steps||[]).filter(x=>x.type==='model_output').flatMap(x=>x.content||[]).map(c=>c.text||'').join('');
+  return{ok:r.ok,status:r.status,json:async()=>r.ok?{candidates:[{content:{parts:[{text}]}}]}:j};
+}
+function keyR(){
+  const el=$('kb');
+  el.innerHTML=(gk()?'🔑 API key tersimpan <button class="lk" id="kc">ganti</button> <button class="lk" id="kt">tes</button>':'<input id="ki" type="password" placeholder="Tempel auth key Gemini (AQ.…)"><button class="lk" id="ks">Simpan & tes</button><small>Buat key baru di aistudio.google.com/apikey. Key lama (AIza…) sudah ditolak Google.</small>')+'<div id="km" style="font-size:12px"></div>';
+  const test=async()=>{const m=$('km');m.textContent='Mengetes…';try{const r=await post({model:'gemini-flash-latest',input:'ok',store:false}),j=await r.json().catch(()=>({}));m.textContent=r.ok?'✓ Key aktif':'✗ '+((j.error&&j.error.message)||r.status)}catch(e){m.textContent='✗ Tidak bisa terhubung: '+e.message}};
+  if(gk()){$('kc').onclick=()=>{sl('vt_ky','');keyR()};$('kt').onclick=test}
+  else $('ks').onclick=()=>{const v=$('ki').value.trim();if(v){sl('vt_ky',v);keyR();$('kt').click()}};
+}
+keyR();
+/* Nada hanya dihitung kalau ditahan minimal 0,2 detik */
+const oStats=stats;
+stats=function(files){
+  const T=oStats(files),ok={},rs={};
+  files.forEach(r=>{let m=null,n=0,q=0;r.FR.forEach(f=>{const k=isNaN(f.v)?null:Math.round(f.v);if(k!==m){m=k;n=0;q=0}if(k===null)return;if(++n>=10)ok[k]=1;q=f.st==2?q+1:0;if(q>=10)rs[k]=1})});
+  Object.keys(T).forEach(k=>{if(!ok[k])delete T[k];else if(!rs[k])T[k].r=0});
+  return T;
+};
+const uniq=a=>[...new Set(a)].sort((x,y)=>x-y),nn=x=>x===undefined?'—':nm(x);
+function agg(list){
+  const sup=uniq(list.flatMap(h=>h.sup||[])),uns=uniq(list.flatMap(h=>h.uns||[]));
+  return{sup,uns,all:uniq([...sup,...uns])};
+}
+function calcBestProfile(){
+  if(!HIST.length)return null;
+  const last=HIST[HIST.length-1];
+  if(!last.sup&&S){
+    const g=v=>Object.keys(NSV).filter(m=>v.includes(NSV[m])).map(Number);
+    Object.assign(last,{sup:g(['sup','res']),uns:g(['uns','str']),res:g(['res']),reach:S.sc.reach,lowSc:S.sc.low,stab:S.sc.stab});
+    sl('vt2_hist',JSON.stringify(HIST));
+  }
+  /* #1 = acuan saja; rentang = gabungan 5 sesi terakhir setelahnya */
+  const use=HIST.length>1?HIST.slice(1).slice(-5):HIST;
+  const a=agg(use),r=a.sup.length>1?a.sup:a.all,b=use.reduce((x,y)=>y.score>x.score?y:x);
+  return{low:r.length?r[0]:b.lowMidi,high:r.length?r[r.length-1]:b.highMidi,topMidi:a.all.length?a.all[a.all.length-1]:b.topMidi,avgHigh:b.rawHigh,tier:tier(b.score),score:b.score};
+}
+function profileR(){
+  if(!HIST.length)return null;
+  const pool=HIST.length>1?HIST.slice(1):HIST,a=agg(pool),best=calcBestProfile(),L=pool[pool.length-1],base=HIST[0];
+  const hi=x=>x[x.length-1],mx=k=>Math.max(...pool.map(h=>h[k]||0));
+  const wide=pool.map(h=>agg([h]).all).filter(x=>x.length).sort((x,y)=>(hi(y)-y[0])-(hi(x)-x[0]))[0];
+  const rows=[['Tertinggi (support)',nn(hi(a.sup))],['Tertinggi (unsupport)',nn(hi(a.uns))],['Terendah (support)',nn(a.sup[0])],['Terendah (unsupport)',nn(a.uns[0])],['Tier terbaik',tier(mx('score'))],['Rentang terluas (1 sesi)',wide?nn(wide[0])+' ~ '+nn(hi(wide)):'—'],['Nilai nada tinggi terbaik',formatHighAverage('',0,true,tier(mx('score')))],['Nilai nada rendah terbaik',lab(mx('lowSc'))],['Support terbaik',mx('supportPct')||Math.max(...pool.map(h=>+h.supportPct))+'%']];
+  rows[8][1]=Math.max(...pool.map(h=>+h.supportPct))+'%';
+  $('rec').innerHTML='<h3 style="margin-top:18px">REKOR VOKALMU</h3><div class="sumg">'+rows.map(k=>`<div class="sc"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')+'</div>';
+  const sp=+L.supportPct,sd=+L.sdCent,res=(L.res||[]).length;
+  const tg=(ok,y,n,d)=>({t:ok?y:n,ok:ok?1:0,d});
+  D.tags=[tg(sp>=65,'Support terjaga','Support lemah',`Support sesi terakhir ${sp}%.`),tg(sd<=20,'Nada stabil','Nada goyang',`Goyangan nada tahan ${sd} cent.`),tg(res>0,'Mulai resonan','Resonansi belum muncul',res?'Terdeteksi di '+L.res.map(nn).join(', '):'Belum ada nada resonan yang tertahan.'),tg((L.reach||0)>=50,'Nada tinggi berkembang','Nada tinggi perlu latihan',`Support tertinggi: ${nn(hi(a.sup))}.`),tg((L.lowSc||0)>=50,'Nada rendah oke','Nada rendah tipis',`Support terendah: ${nn(a.sup[0])}.`)];
+  tagsR();$('tgn').textContent='Biru = bagus · merah = belum bagus · dari sesi terakhir';
+  const gap=a.uns.filter(m=>m>hi(a.sup));
+  return `Suaramu bertipe ${D.type}. Rentang terbaikmu saat ini ${nn(best.low)} sampai ${nn(best.high)}, dengan Tier ${best.tier}. `+(a.sup.length?`Nada yang pernah tersupport terbentang dari ${nn(a.sup[0])} sampai ${nn(hi(a.sup))}. `:'Belum ada nada tersupport yang tercatat. ')+(gap.length?`Di atas itu kamu sudah menyentuh ${gap.map(nn).join(', ')}, tapi belum tersupport, jadi itu target berikutnya. `:'')+`Pada sesi terakhir, ${sp}% suaramu tersupport dan nada tahan bergoyang sekitar ${sd} cent, ${sd<=20?'cukup stabil':'masih perlu dirapikan'}. `+(HIST.length>1?`Dibanding acuan awal (${base.range}), sesi terakhirmu ada di ${L.range}.`:'Ini baru rekaman acuan; rekaman berikutnya yang akan membentuk profilmu.');
+}
+function buildHistoricalAboutText(){
+  sl('vt2_ai','');const t=profileR();sl('vt2_d',JSON.stringify(D));return t;
+}
+$('tgn').insertAdjacentHTML('afterend','<div id="rec"></div>');
+$('rt').addEventListener('click',()=>{$('rec').innerHTML=''});
+keyR();
+{const t=profileR();if(t){$('vp').textContent=t;$('sk').style.display='none'}
+try{applyAI(JSON.parse(ls('vt2_ai','{}')))}catch(e){}}
+</script>
+<script>
+// ===== PENILAIAN V3: ketat, bertahap, transparan =====
+let EV=null;
+const day3=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const tIdx=t=>TI.findIndex(x=>x[0]===t);
+function evaluate(){
+ const AB={},SR={},noise=[];let vo=0,sp=0,clip=0,tot=0;
+ R.forEach(r=>{let n=null,run=0,ok=0;
+  const end=()=>{if(n!==null){if(run>=8)AB[n]=1;if(run>=20&&ok/run>=(r.dur>=90?.85:.8))SR[n]=1}n=null;run=0;ok=0};
+  r.FR.forEach(f=>{if(isNaN(f.v)){end();noise.push(f.db);return}vo++;if(f.st>=1)sp++;if(n===null||Math.abs(f.v-n)>.6){end();n=Math.round(f.v)}run++;if(f.st>=1)ok++});end();
+  for(let i=0;i<r.x.length;i+=4){tot++;if(Math.abs(r.x[i])>.98)clip++}});
+ const keys=o=>Object.keys(o).map(Number).sort((a,b)=>a-b),a=keys(AB),s=keys(SR);
+ const sds=R.flatMap(r=>r.seg).filter(x=>x.d>=.5).map(x=>x.sd).sort((x,y)=>x-y),sd=sds.length?pct(sds,.5):null;
+ const lo=s[0],hi=s[s.length-1],share=vo?sp/vo:0,has=s.length>0;
+ const parts=[
+  ['Nada tertinggi (support)',has?cl((hi-60)/14*100):0,.30,has?nm(hi)+' · nilai 100 di D5':'belum ada nada tersupport'],
+  ['Lebar rentang support',has?cl((hi-lo)/24*100):0,.15,(has?hi-lo:0)+' semitone · nilai 100 di 2 oktaf'],
+  ['Nada rendah (support)',has?cl((55-lo)/10*100):0,.10,has?nm(lo)+' · nilai 100 di A2':'—'],
+  ['Persentase support',cl((share*100-40)/50*100),.25,Math.round(share*100)+'% · nilai 100 di 90%'],
+  ['Kestabilan nada tahan',sd===null?0:cl(100-(sd-8)*4),.20,sd===null?'tidak ada nada ditahan ≥0,5 dtk':Math.round(sd)+' cent · nilai 100 di ≤8 cent']];
+ const raw=parts.reduce((t,p)=>t+p[1]*p[2],0);
+ noise.sort((x,y)=>x-y);
+ const clipped=tot&&clip/tot>.005,noisy=noise.length>50&&pct(noise,.5)>-18,short=vo*.02<15,warn=[];
+ if(clipped)warn.push('Suara pecah (clipping). Skor rekaman ini kurang bisa diandalkan.');
+ if(noisy)warn.push('Rekaman terlalu berisik. Skor rekaman ini kurang bisa diandalkan.');
+ if(short)warn.push('Data kurang dari 15 detik nada, jadi skornya kurang bisa diandalkan.');
+ if(R.length<2&&!R.some(r=>r.dur>=90))warn.push('Hanya 1 file. Kirim minimal 2 supaya lebih andal.');
+ const sig=R.map(r=>r.name+':'+r.dur.toFixed(1)).sort().join('|');
+ const old=HIST.filter(h=>h.v===3),last=old[old.length-1],same=old.find(h=>h.sig===sig);
+ const base=last?last.score:null,prevTier=last?last.tier:null,rating=raw,t=tier(raw);
+ const i=tIdx(t),f=TI[i][1],c=TI[i+1]?TI[i+1][1]:100,q=(rating-f)/(c-f);
+ const rg=x=>x.length?nm(x[0])+' ~ '+nm(x[x.length-1]):'belum ada';
+ return{raw,rating,base:base??rating,baseTier:prevTier??t,delta:base===null||base===undefined?null:rating-base,tier:t,sub:q<.34?'Low':q<.67?'Mid':'High',sr:rg(s),ab:rg(a),parts,warn,sig}}
+function showCard(c){
+ const weak=[...c.parts].sort((x,y)=>(100-y[1])*y[2]-(100-x[1])*x[2])[0];
+ $('tc').innerHTML=`<div class="tc"><div class="tc1">TIER : ${c.sub} ${c.tier}</div><div>Voice Type : <b>Belum ditentukan</b></div><div>SR : <b>${c.sr}</b></div><div>AB : <b>${c.ab}</b></div>
+ <small>Rating ${c.rating.toFixed(1)}/100${c.delta===null?' · titik awal':` · ${c.delta>0.05?'▲ +':c.delta<-0.05?'▼ ':'═ '}${c.delta.toFixed(1)}`} · skor rekaman ini ${c.raw.toFixed(1)}</small>
+ ${c.warn.map(w=>`<small class="wn">⚠ ${w}</small>`).join('')}
+ <details><summary>Kenapa tier ini?</summary>${c.parts.map(p=>`<div class="pr"><span>${p[0]} (${Math.round(p[2]*100)}%)</span><b>${Math.round(p[1])}</b></div><div class="br"><i style="width:${p[1]}%"></i></div><small>${p[3]}</small>`).join('')}<small><b>Fokus berikutnya: ${weak[0].toLowerCase()}.</b></small><small>SR = nada ditahan ≥0,6 dtk dengan support ≥85%. AB = nada yang berbunyi ≥0,16 dtk. Skor dihitung hanya dari rekaman ini dengan rumus tetap; riwayat dan tanda manual tidak mengubahnya. Batas nilai tiap komponen adalah pilihan aplikasi, bukan standar baku.</small></details></div>`}
+$('chips').insertAdjacentHTML('afterend','<div id="tc"></div>');
+const sum2=summarize;summarize=function(){const s=sum2();if(!s)return s;EV=evaluate();s.score=EV.rating;s.tier=EV.tier;return s};
+const best2=calcBestProfile;calcBestProfile=function(){const b=best2(),L=HIST[HIST.length-1];if(b&&L){b.tier=L.tier;b.score=L.score}return b};
+const done2=done;done=function(){EV=null;done2();if(!S||!EV)return;const L=HIST[HIST.length-1];Object.assign(L,{v:3,day:day3(),sig:EV.sig,base:EV.base,baseTier:EV.baseTier,raw:EV.raw});sl('vt2_hist',JSON.stringify(HIST));sl('vt3_card',JSON.stringify(EV));showCard(EV)};
+try{const c=JSON.parse(ls('vt3_card','null'));if(c)showCard(c)}catch(e){}
+</script>
+<script>
+// ===== JEJAK NADA: semua sentuhan dicatat, tidak ikut menaikkan tier =====
+function touches(files){const T={};files.forEach(r=>{const w=r.raw;for(let i=0;i<w.length;){if(isNaN(w[i])){i++;continue}
+ const m=Math.round(w[i]);let j=i;while(j+1<w.length&&!isNaN(w[j+1])&&Math.round(w[j+1])===m)j++;
+ const n=j-i+1;if(n>=2){const near=[...w.slice(Math.max(0,i-12),i),...w.slice(j+1,j+13)].filter(v=>!isNaN(v)).sort((a,b)=>a-b);
+  const odd=n<4&&(!near.length||Math.abs(m-near[near.length>>1])>7);
+  const sup=r.FR.slice(i,j+1).filter(f=>f.st>=1).length/n>=.8;
+  const o={ms:n*20,sup,odd,file:r.name,t:+(i*.02).toFixed(1),day:day3()},p=T[m];
+  if(!p||better(o,p))T[m]=o}
+ i=j+1}});return T}
+const better=(o,p)=>(p.odd&&!o.odd)||(p.odd===o.odd&&((o.sup&&!p.sup)||(o.sup===p.sup&&o.ms>p.ms)));
+function showTouch(){let T={};try{T=JSON.parse(ls('vt3_touch','{}'))}catch(e){}const k=Object.keys(T).map(Number).sort((a,b)=>b-a);if(!k.length){$('tt').innerHTML='';return}
+ const ok=k.filter(m=>!T[m].odd),top=ok.length?nm(ok[0]):'—',bot=ok.length?nm(ok[ok.length-1]):'—';
+ $('tt').innerHTML=`<div class="tc"><div>PERNAH TERSENTUH : <b>${bot} ~ ${top}</b></div><small>Termasuk yang sekilas dan unsupport. Ini catatan saja, tidak menaikkan tier.</small><details><summary>Data semua nada (${k.length})</summary><div style="overflow:auto;max-height:260px"><table class="tb"><tr><th>Nada</th><th>Lama</th><th>Status</th><th>Kapan</th></tr>${k.map(m=>{const o=T[m];return`<tr><td><b>${nm(m)}</b></td><td>${o.ms<1000?o.ms+' ms':(o.ms/1000).toFixed(1)+' s'}</td><td>${o.sup?'Support':'Unsupport'}${o.odd?' · ragu (mungkin salah deteksi)':''}</td><td>${o.day.slice(5)} · ${String(o.file).replace(/</g,'&lt;')} @${o.t}s</td></tr>`}).join('')}</table></div></details></div>`}
+$('tc').insertAdjacentHTML('afterend','<div id="tt"></div>');
+const done3=done;done=function(){done3();if(!S||!R.length)return;let T={};try{T=JSON.parse(ls('vt3_touch','{}'))}catch(e){}const N2=touches(R);for(const m in N2)if(!T[m]||better(N2[m],T[m]))T[m]=N2[m];sl('vt3_touch',JSON.stringify(T));showTouch()};
+showTouch();
+</script>
+<style>.sm .w2.u4{background:#ff5a5f}.sm .b2.u4{background:#d93a40}.np.str{background:#ff5a5f}.fl button{font:inherit;margin:3px;padding:6px 10px;border-radius:10px;border:1.5px solid #102a6b;background:#fff;color:#102a6b}.fl button.on{background:#ff5a5f}</style>
+<script>
+// ===== V4: strained, teknik vokal, mode lagu, ringkasan history =====
+const jl=(k)=>{try{return JSON.parse(ls(k,'{}'))||{}}catch(e){return{}}};let FEEL=jl('vt4_feel');
+WY.push('Strained (terasa/terdengar mencekik)');ST.push('Strained');
+function gz(x,p,fq,sr){const c=2*Math.cos(2*Math.PI*fq/sr);let a=0,b=0;for(let i=0;i<1024;i++){const v=(x[p+i]||0)*(.5-.5*Math.cos(i*Math.PI/512))+c*a-b;b=a;a=v}return a*a+b*b-c*a*b+1e-12}
+const tek=(v,h,br,db)=>v>=64+OF()&&h>10&&br<-14?'Falsetto':v>=67+OF()&&h>4?'Head voice':v>=65+OF()&&h<=2&&db>-8&&br>-12?'Belt':v>=62+OF()?'Mixed':'Chest';
+const an0=analyze;analyze=async(file,i,n)=>{const r=await an0(file,i,n),hop=Math.round(r.sr*.02);
+ for(let k=0;k<r.FR.length;k++){const f=r.FR[k];if(isNaN(f.v))continue;const f0=440*2**((f.v-69)/12),p=k*hop,h1=gz(r.x,p,f0,r.sr);let lo=h1,hi=1e-12,h2=1;
+  for(let m=2;m*f0<5000;m++){const e=gz(r.x,p,m*f0,r.sr);if(m==2)h2=e;m*f0<2000?lo+=e:hi+=e}
+  f.h=10*Math.log10(h1/h2);f.br=10*Math.log10(hi/lo);
+  if(k%200==0){prog(`Cek strain & teknik ${Math.round(k/r.FR.length*100)}%`);await new Promise(q=>setTimeout(q))}}
+ const low=r.FR.filter(f=>!isNaN(f.v)&&f.v<62+OF()).map(f=>f.br).sort((a,b)=>a-b),all=r.FR.filter(f=>!isNaN(f.v)).map(f=>f.br).sort((a,b)=>a-b),base=low.length>25?pct(low,.5):all.length?pct(all,.5):0;
+ const raw=r.FR.map((f,k)=>{if(isNaN(f.v)||f.v<61.5+OF())return 0;const w=r.FR.slice(Math.max(0,k-5),k+6).filter(g=>!isNaN(g.v));let d=0;for(let q=1;q<w.length;q++)d+=Math.abs(w[q].v-w[q-1].v);
+  const press=f.h<1,brt=f.br>base+4;const L2=(f.rg>-19&&f.c>=.032)||(f.v>=69+OF()&&f.db>-8&&f.c>=.042)||(f.v>=72+OF()&&f.db>-8&&f.rg>-20&&f.c>=.028);if(L2)return 1;return(press||brt)&&press+brt+(f.c>.05)+(d/Math.max(1,w.length-1)>.25)>=2?1:0});
+ r.FR.forEach((f,k)=>{if(isNaN(f.v))return;f.tk=tek(f.v,f.h,f.br,f.db);const w=raw.slice(Math.max(0,k-4),k+5);if(w.reduce((a,b)=>a+b,0)/w.length>=.55){f.st=0;f.why=4}});
+ return r};
+const top1=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]};
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function session(){const fr=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v))),by={},c={};fr.forEach(f=>{(by[Math.round(f.v)]=by[Math.round(f.v)]||[]).push(f.tk);c[f.tk]=(c[f.tk]||0)+1});
+ const nt=Object.keys(by).map(Number).filter(m=>by[m].length>=10).sort((a,b)=>a-b).map(m=>[nm(m),top1(by[m])]);
+ const bag=R.flatMap(r=>{if(r.dur<90)return[];const o=[];for(let t=0;t<r.dur;t+=20){const g=r.FR.filter(f=>f.t>=t&&f.t<t+20&&!isNaN(f.v));if(g.length>25)o.push([mmss(t),top1(g.map(f=>f.tk)),Math.round(g.filter(f=>f.why==4).length/g.length*100)])}return o});
+ return{nt,bag,mix:Object.keys(c).map(k=>k+' '+Math.round(c[k]/fr.length*100)+'%').join(', '),str:Math.round(fr.filter(f=>f.why==4).length/(fr.length||1)*100)}}
+var tekH=t=>`<p><b>Teknik (perkiraan):</b> ${t.mix}<br><b>Strained:</b> ${t.str}% dari nada</p><p>${t.nt.map(a=>`${a[0]}: <b>${a[1]}</b>`).join(' · ')}</p>${t.bag.length?'<p><b>Sepanjang lagu</b><br>'+t.bag.map(a=>`${a[0]} ${a[1]}${a[2]>=20?` <span style="color:#d93a40">strained ${a[2]}%</span>`:''}`).join('<br>')+'</p>':''}`;
+$('nl').insertAdjacentHTML('afterend','<div id="tek" class="rbox"></div><div class="fl"><b>Terasa mencekik? Ketuk nadanya</b><div id="fl"></div></div>');
+function feelR(){const k=[...new Set([...Object.keys(NSV),...Object.keys(FEEL),...HIST.flatMap(h=>[...(h.sup||[]),...(h.uns||[])])].map(Number))].sort((a,b)=>a-b);
+ $('fl').innerHTML=k.map(m=>`<button data-m="${m}" class="${FEEL[m]?'on':''}">${nm(m)}</button>`).join('')}
+function mark(){for(const m in FEEL)NSV[m]='str'}
+$('fl').onclick=e=>{const m=e.target.dataset.m;if(!m)return;if(FEEL[m]){delete FEEL[m];delete NSV[m]}else FEEL[m]=1;sl('vt4_feel',JSON.stringify(FEEL));mark();sl('vt2_ns',JSON.stringify(NSV));pianosR();feelR();toast(FEEL[m]?'Ditandai strained':'Tanda dihapus. Analisis ulang rekaman untuk status aslinya')};
+const agg0=agg;agg=l=>{const a=agg0(l);a.sup=a.sup.filter(m=>!FEEL[m]);return a};
+renderHistoryTab=function(){if(!HIST.length)return;const ls2=a=>(a||[]).map(nm).join(', ')||'—';
+ $('p-h').innerHTML='<h2>Your History</h2>'+HIST.map((h,i)=>`<details class="fcard"><summary><b>#${i+1}${i?'':' · Batas awal'} · ${h.date}</b><br>Tier ${h.tier} · ${h.range} · Support ${h.supportPct}%</summary><p>File: ${esc(h.files.join(', '))}<br>Support: ${ls2((h.sup||[]).filter(m=>!FEEL[m]))}<br>Belum support: ${ls2(h.uns)}<br>Goyang: ${h.sdCent} cent</p>${h.t?tekH(h.t):'<p>Sesi lama, data teknik belum dicatat.</p>'}${(h.tl||[]).map(x=>`<p>${esc(x.waktu)} · ${esc(x.teknik)} · ${esc(x.warna)}</p>`).join('')}</details>`).reverse().join('')};
+let fresh=false;
+const done4=done;done=function(){done4();if(!S||!R.length)return;const t=session(),L=HIST[HIST.length-1];L.t=t;fresh=true;sl('vt2_hist',JSON.stringify(HIST));$('tek').innerHTML=tekH(t);mark();pianosR();feelR();renderHistoryTab()};
+const ai0=applyAI;applyAI=o=>{ai0(o);if(!o||!Array.isArray(o.timeline))return;const a=$('ai');a.style.display='block';a.insertAdjacentHTML('beforeend','<h3>TEKNIK & WARNA VOKAL (DIDENGAR GEMINI)</h3>'+o.timeline.map(x=>`<p><b>${esc(x.waktu)}</b> ${esc(x.teknik)} · ${esc(x.warna)} · strain: ${esc(x.strain||'-')}</p>`).join(''));
+ if(fresh&&HIST.length){HIST[HIST.length-1].tl=o.timeline;sl('vt2_hist',JSON.stringify(HIST));renderHistoryTab()}};
+const go0=go;go=async f=>{if(!HIST.length&&f.filter(x=>/\.(wav|mp3|m4a|ogg)$/i.test(x.name)).length<2)return prog('Batas awal butuh minimal 2 file .wav berisi "a" panjang. Setelah itu boleh 1 lagu per kirim.');fresh=false;return go0(f)};
+$('rt').addEventListener('click',()=>{FEEL={};sl('vt4_feel','{}');$('fl').innerHTML=$('tek').innerHTML=''});
+mark();pianosR();feelR();renderHistoryTab();applyAI(jl('vt2_ai'));
+</script>
+<style>.tone{margin:8px 0}</style>
+<script>
+// ===== tambahan dari versi Lengkap: warna vokal & nasal =====
+function nasalBand(u,sr){
+  let s=0;for(let i=0;i<512;i++)s+=u[i]*u[i];if(!s)return -99;let p=0;
+  for(const f of[850,1050,1250]){const w=2*Math.cos(2*Math.PI*f/sr);let a=0,b=0;for(let i=0;i<512;i++){const c=u[i]+w*a-b;b=a;a=c}p+=a*a+b*b-w*a*b}
+  return 10*Math.log10(p/3/s+1e-12);
+}
+function detectTone(f){
+  if(isNaN(f.v))return'—';
+  if(f.st===3)return'Tight / Strained';
+  if(f.v>=66+OF()&&f.c>=0.068&&f.db<-11)return'Divorce';
+  if(f.c>=0.058)return'Airy';
+  if(f.nasal)return'Nasal';
+  if(f.c<0.036&&f.db>=-16&&f.db<=-9&&f.rg<-22)return'Honey';
+  if(f.rg>=-22&&f.c<0.045)return'Bright';
+  return'Warm / Clean';
+}
+function analyzeNasalTrend(allFrames){
+  if(allFrames.length<30)return{txt:'Data terlalu singkat untuk tren warna vokal.',startPct:0,endPct:0,domTone:'—'};
+  const third=Math.floor(allFrames.length/3);
+  const dom=arr=>{const c={};arr.forEach(f=>{const t=detectTone(f);if(t!=='—')c[t]=(c[t]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return top?top[0]:'—'};
+  const sT=dom(allFrames.slice(0,third)),mT=dom(allFrames.slice(third,third*2)),eT=dom(allFrames.slice(third*2));
+  const p=arr=>arr.length?Math.round(arr.filter(f=>f.nasal).length/arr.length*100):0;
+  const s=p(allFrames.slice(0,third)),m=p(allFrames.slice(third,third*2)),e=p(allFrames.slice(third*2));
+  let txt=`Awal: <b>${sT}</b> → Tengah: <b>${mT}</b> → Akhir: <b>${eT}</b>`;
+  if(s>=40&&e<=s-15)txt+=` (Nasal membaik: ${s}%→${e}%)`;
+  else if(sT!==eT)txt+=` (Ada perubahan karakter vokal sepanjang lagu)`;
+  else txt+=` (Warna vokal konsisten)`;
+  return{txt,startPct:s,midPct:m,endPct:e,domTone:`${sT} → ${eT}`};
+}
+const an5=analyze;analyze=async(file,i,n)=>{const r=await an5(file,i,n),hop=Math.round(r.sr*.02);
+ r.FR.forEach((f,k)=>{if(isNaN(f.v))return;const nb=nasalBand(r.x.subarray(k*hop,k*hop+512),r.sr);f.nasal=nb>-14&&nb>f.rg+5;f.tone=detectTone(f.why==4?{...f,st:3}:f)});return r};
+const se5=session;session=function(){const t=se5(),fr=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v))),c={},by={};
+ fr.forEach(f=>{c[f.tone]=(c[f.tone]||0)+1;const m=Math.round(f.v);(by[m]=by[m]||[]).push(f.tone)});
+ t.tone=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>k+' '+Math.round(c[k]/fr.length*100)+'%').join(', ');
+ t.trend=analyzeNasalTrend(fr).txt;t.ntone=t.nt.map(a=>{const m=Object.keys(by).find(m=>nm(+m)===a[0]);return a[0]+': '+top1(by[m])});return t};
+const th5=tekH;tekH=t=>th5(t)+(t.tone?`<p class="tone"><b>Warna vokal (perkiraan):</b> ${t.tone}<br>${t.trend}<br><small>${t.ntone.join(' · ')}</small></p>`:'');
+</script>
+<script>
+// ===== hapus history per sesi, hasil dihitung ulang =====
+const done6=done;done=function(){EV=null;done6();if(!S||!R.length)return;const L=HIST[HIST.length-1];Object.assign(L,{ev:EV,ns:{...NSV},touch:touches(R)});sl('vt2_hist',JSON.stringify(HIST))};
+function hapus(i){const gone=HIST.splice(i,1)[0];sl('vt2_hist',JSON.stringify(HIST));sl('vt2_ai','');
+ const keep=HIST.flatMap(h=>h.files),T=jl('vt3_touch');
+ for(const m in T)if(gone.files.includes(T[m].file)&&!keep.includes(T[m].file))delete T[m];
+ HIST.forEach(h=>{for(const m in h.touch||{})if(!T[m]||better(h.touch[m],T[m]))T[m]=h.touch[m]});
+ if(!HIST.length){['vt2_d','vt2_ns','vt3_card','vt3_touch'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});return location.reload()}
+ const N2={};HIST.forEach(h=>{if(h.ns)return Object.assign(N2,h.ns);['uns','sup','res'].forEach(v=>(h[v]||[]).forEach(m=>N2[m]=v))});
+ for(const m in FEEL)N2[m]='str';
+ S=null;const b=calcBestProfile(),L=HIST[HIST.length-1];
+ Object.assign(D,{low:b.low,high:b.high,lowLabel:nm(b.low),highLabel:nm(b.high),avgHigh:b.avgHigh,topMidi:b.topMidi,tier:b.tier,hasAnalyzed:true});
+ sl('vt2_d',JSON.stringify(D));sl('vt2_ns',JSON.stringify(N2));sl('vt3_touch',JSON.stringify(T));sl('vt3_card',JSON.stringify(L.ev||null));location.reload()}
+const rh6=renderHistoryTab;renderHistoryTab=function(){if(!HIST.length)return;rh6();
+ [...$('p-h').querySelectorAll('details')].forEach((d,k)=>{const b=document.createElement('button');b.className='lk';b.textContent='🗑 Hapus sesi ini';
+  b.onclick=()=>{if(b.dataset.ok)return hapus(HIST.length-1-k);b.dataset.ok=1;b.textContent='Ketuk sekali lagi untuk menghapus';setTimeout(()=>{delete b.dataset.ok;b.textContent='🗑 Hapus sesi ini'},4000)};d.appendChild(b)})};
+renderHistoryTab();
+</script>
+<script>
+// ===== FORMAT RENTANG: X/Y ~ Z ~ W =====
+const NT=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'],nt6=m=>NT[m%12]+(Math.floor(m/12)-1);
+// Nada penuh (mantap) dan nada batas (hampir lolos), dipisah SR dan AB
+function collect(files){const x={s:{},sm:{},a:{},am:{}};
+ const add=(o,m,head)=>{o[m]=o[m]===0||!head?0:1}; // 0 = chest/mix/belt, 1 = hanya head/falsetto
+ files.forEach(r=>{let n=null,g=[];
+  const end=()=>{const L=g.length;if(n!==null&&L>=4){const ok=g.filter(f=>f.st>=1).length/L,head=g.filter(f=>f.tk==='Head voice'||f.tk==='Falsetto').length>L/2;
+    add(L>=8?x.a:x.am,n,head);
+    if(L>=30&&ok>=.85)add(x.s,n,head);else if(L>=10&&ok>=.6)add(x.sm,n,head)}n=null;g=[]};
+  r.FR.forEach(f=>{if(isNaN(f.v))return end();if(n===null||Math.abs(f.v-n)>.6){end();n=Math.round(f.v)}g.push(f)});end()});
+ return x}
+// solid = nada mantap, edge = nada batas; tanda "/" hanya untuk semitone yang bersebelahan
+function fmt(solid,edge){const k=Object.keys(solid).map(Number).sort((a,b)=>a-b);if(!k.length)return null;
+ const lo=k[0],top=k[k.length-1],full=k.filter(m=>solid[m]===0),mid=full.length?full[full.length-1]:top;
+ const a=edge[lo-1]!==undefined?nt6(lo-1)+'/'+nt6(lo):nt6(lo),z=edge[top+1]!==undefined?nt6(top)+'/'+nt6(top+1):nt6(top);
+ const parts=top-mid>=2&&mid>lo?[a,nt6(mid),z]:lo===top&&a===z?[a]:[a,z];
+ return{lo,top,parts,text:parts.join(' ~ ')}}
+const ev6=evaluate;evaluate=function(){const c=ev6(),x=collect(R),s=fmt(x.s,x.sm),a=fmt(x.a,x.am);c.sr=s?s.text:'belum ada';c.ab=a?a.text:'belum ada';return c};
+// Rentang utama di bagian atas: gabungan semua sesi yang punya data format baru
+function applyRange(){const s={},e={};HIST.forEach(h=>{if(!h.rx)return;[[h.rx.s,s],[h.rx.sm,e]].forEach(([from,to])=>{for(const m in from)to[m]=to[m]===0?0:from[m]})});
+ const f=fmt(s,e);if(!f)return false;
+ Object.assign(D,{low:f.lo,high:f.top,lowLabel:f.parts[0],highLabel:f.parts.slice(1).join(' ~ ')||f.parts[0]});
+ sl('vt2_d',JSON.stringify(D));chipsR();pianosR();return true}
+const done7=done;done=function(){done7();if(!S||!R.length)return;const L=HIST[HIST.length-1],x=collect(R),f=fmt(x.s,x.sm);
+ L.rx=x;if(f){L.range=f.text;L.lowMidi=f.lo;L.highMidi=f.top}
+ sl('vt2_hist',JSON.stringify(HIST));
+ if(applyRange()){const b=$('sum').querySelector('b');if(b)b.textContent=D.lowLabel+' ~ '+D.highLabel}
+ renderHistoryTab()};
+applyRange();
+</script>
+<script>
+// ===== V7: analisis AI ketat (dari Strict_AI_Analysis_Snippet, disesuaikan) =====
+const STRICT=`ATURAN ANALISIS KETAT (WAJIB):
+1. Objektif dan jujur: jangan memuji berlebihan atau menutupi kekurangan.
+2. Dengarkan audionya. Isi "audio_terdengar"=false jika kamu tidak bisa mendengar audio, dan jangan mengarang kesan suara.
+3. Bedakan yang KAMU DENGAR dari angka DSP. Angka DSP hanya perkiraan; jika bertentangan dengan pendengaranmu, sebutkan di "perbedaan_data".
+4. Jangan sebut suatu nada support/nyaman jika nada itu ada di nada_strained atau nada_unsupport.
+5. Jika strained_persen > 10 atau goyang_cent > 22, sebutkan sebagai masalah teknis.
+6. Jika durasi_terkirim_detik < 20, audio berisik, atau pecah, set tingkat_keyakinan="rendah" dan jelaskan.
+7. Istilah teknik atau warna vokal hanya dipakai jika benar-benar terdengar. Jika ragu, tulis "tidak yakin".
+8. Keluhan di konteks penyanyi bukan bukti: nilai hanya dari rekaman ini.
+9. Jangan menulis lirik, dan jangan memberi diagnosis medis.
+10. Tiap temuan sebutkan waktu (menit:detik) dan nada, lalu kemungkinan penyebab teknisnya (napas, vokal, resonansi).
+11. Tiga latihan harus langsung menjawab kelemahan utama, urut dari pemanasan ke penerapan, berisi nada awal-akhir, durasi, dan tanda berhasil.
+12. Jika ada nada strained, latihan mulai di bawah nada itu; sarankan berhenti bila sakit atau serak.
+13. Bandingkan dengan riwayat hanya bila riwayat ada.`;
+const FORMAT='Balas HANYA JSON valid: {"audio_terdengar":true,"about":"5-6 kalimat Bahasa Indonesia","tingkat_keyakinan":"tinggi|sedang|rendah","batasan":"1 kalimat","kelemahan_utama":"1 kalimat","bukti_sinyal":"1 kalimat berisi waktu/nada/angka","perbedaan_data":"1 kalimat atau tidak ada","tags":[{"t":"2-3 kata","ok":true,"d":"1 kalimat"}],"timeline":[{"waktu":"0:00-0:30","teknik":"...","warna":"...","strain":"ya/tidak"}],"latihan":["3 latihan spesifik dengan nada dan durasi"],"ringkas":"1 kalimat"}';
+askAI=async function(){
+ const key=gk(),gs=$('gs');if(!key||!S||!R.length)return;
+ gs.textContent='Gemini sedang mendengarkan dan menganalisis ketat...';$('gb').disabled=true;
+ try{
+  const all=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v))),n=all.length||1,pc=fn=>Math.round(all.filter(fn).length/n*100);
+  const notes=fn=>{const c={};all.filter(fn).forEach(f=>{const m=Math.round(f.v);c[m]=(c[m]||0)+1});return Object.keys(c).map(Number).filter(m=>c[m]>=8).sort((a,b)=>a-b).map(m=>nm(m)).join(' ')||'tidak ada'};
+  const per=Math.max(15,Math.floor(10e6/(R[0].sr*2)/R.length)),x=collect(R),sr=fmt(x.s,x.sm),ab=fmt(x.a,x.am);
+  const sum={durasi_total_detik:Math.round(R.reduce((a,r)=>a+r.dur,0)),durasi_terkirim_detik:Math.round(R.reduce((a,r)=>a+Math.min(r.dur,per),0)),
+   SR:sr?sr.text:'belum ada',AB:ab?ab.text:'belum ada',tier:S.tier,skor:Math.round(S.score),goyang_cent:Math.round(S.sd),
+   support_persen:pc(f=>f.st>=1),strained_persen:pc(f=>f.why==4),resonance_persen:pc(f=>f.st==2),
+   nada_support:notes(f=>f.st>=1),nada_unsupport:notes(f=>!f.st&&f.why!=4),nada_strained:notes(f=>f.why==4),
+   riwayat:HIST.slice(-4,-1).map(h=>`${h.date}: ${h.range}, Tier ${h.tier}`),file:R.map(r=>r.name)};
+  const parts=[{text:`Konteks penyanyi: ${ctx11()}\nData DSP (perkiraan): ${JSON.stringify(sum)}\n${STRICT}\n${FORMAT}`}];
+  for(const r of R)parts.push({text:'Audio: '+r.name},{inline_data:{mime_type:'audio/wav',data:wav64(r,per)}});
+  const body=JSON.stringify({system_instruction:{parts:[{text:'Kamu penguji vokal yang ketat, jujur, dan berbasis bukti. Selalu jawab dalam Bahasa Indonesia.'}]},contents:[{role:'user',parts}]});
+  let o=null,err='';
+  for(const m of [...new Set([await model(key),'gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-flash-lite-latest'])]){
+   const ac=new AbortController(),t0=Date.now(),lim=setTimeout(()=>ac.abort(),90000),tick=setInterval(()=>gs.textContent=`Menunggu ${m}... ${Math.round((Date.now()-t0)/1000)} dtk (maks 90)`,1000);
+   let res,j;
+   try{res=await gem(m,'',{body,signal:ac.signal});j=await res.json()}catch(e){err=ac.signal.aborted?'Waktu habis, server tidak menjawab':'Koneksi gagal: '+e.message;continue}finally{clearTimeout(lim);clearInterval(tick)}
+   if(!res.ok){err=(j.error&&j.error.message)||String(res.status);if(res.status==400||res.status==403)break;continue}
+   try{const t=j.candidates[0].content.parts.map(p=>p.text||'').join('');o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+    if(o.audio_terdengar===false||(o.about&&Array.isArray(o.latihan)))break;o=null;err='Jawaban AI tidak lengkap'}catch(e){o=null;err='Jawaban AI bukan JSON valid'}
+  }
+  if(!o)throw new Error(err);
+  if(o.audio_terdengar!==true)throw new Error('AI tidak memastikan bisa mendengar audio, jadi hasilnya tidak dipakai.');
+  applyAI(o);sl('vt2_ai',JSON.stringify(o));gs.textContent='Analisis ketat selesai ✓';
+ }catch(e){gs.textContent='Gemini gagal: '+e.message}
+ $('gb').disabled=false;
+};
+$('gb').onclick=askAI;
+const ai7=applyAI;applyAI=o=>{ai7(o);if(!o||!o.tingkat_keyakinan)return;const a=$('ai');a.style.display='block';
+ a.insertAdjacentHTML('afterbegin','<div style="font-size:13px">'+[['Keyakinan AI',o.tingkat_keyakinan],['Batasan',o.batasan],['Fokus utama',o.kelemahan_utama],['Bukti',o.bukti_sinyal],['Beda dengan data aplikasi',o.perbedaan_data]].filter(k=>k[1]).map(k=>`<p><b>${k[0]}:</b> ${esc(String(k[1]))}</p>`).join('')+'</div>')};
+applyAI(jl('vt2_ai'));
+</script>
+<script>
+// ===== V8: hapus sesi tanpa memuat ulang halaman =====
+hapus=function(i){const gone=HIST.splice(i,1)[0];if(!gone)return;
+ if(!HIST.length){try{['vt3_card','vt3_touch','vt4_feel'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  $('rt').click();['tc','tt','rec','tek','fl','sum'].forEach(k=>{if($(k))$(k).innerHTML=''});$('p-h').innerHTML='<div class="em"><h2>Your History</h2>Belum ada riwayat.</div>';toast('History sudah kosong');return}
+ sl('vt2_hist',JSON.stringify(HIST));sl('vt2_ai','');
+ const T=jl('vt3_touch'),keep=HIST.flatMap(h=>h.files);
+ for(const m in T)if(gone.files.includes(T[m].file)&&!keep.includes(T[m].file))delete T[m];
+ sl('vt3_touch',JSON.stringify(T));showTouch();
+ for(const m in NSV)delete NSV[m];
+ HIST.forEach(h=>{if(h.ns)return Object.assign(NSV,h.ns);['uns','sup','res'].forEach(v=>(h[v]||[]).forEach(m=>NSV[m]=v))});mark();sl('vt2_ns',JSON.stringify(NSV));
+ const b=calcBestProfile(),L=HIST[HIST.length-1];
+ Object.assign(D,{low:b.low,high:b.high,lowLabel:nm(b.low),highLabel:nm(b.high),avgHigh:b.avgHigh,topMidi:b.topMidi,tier:b.tier,hasAnalyzed:true});
+ sl('vt2_d',JSON.stringify(D));
+ if(L.ev){sl('vt3_card',JSON.stringify(L.ev));showCard(L.ev)}else{try{localStorage.removeItem('vt3_card')}catch(e){}$('tc').innerHTML=''}
+ $('ai').style.display='none';if(!applyRange()){chipsR();pianosR()}feelR();renderHistoryTab();toast('Sesi dihapus')};
+</script>
+<script>
+// ===== V9: label atas dari SATU sesi terbaik, nada tinggi hanya dari nada support =====
+const gradeHi=t=>t===undefined?'Undeveloped':t<65+OF()*1.4?'Weak':t<67+OF()*1.4?'Weak–Average':t<70+OF()*1.4?'Average':t<72+OF()*1.4?'Good':'Strong';
+const topSR=x=>{const k=Object.keys(x.s).map(Number);return k.length?Math.max(...k):undefined};
+const bestS=()=>HIST.filter(h=>h.rx&&fmt(h.rx.s,h.rx.sm)).sort((a,b)=>b.score-a.score)[0];
+const sum9=summarize;summarize=function(){const s=sum9();if(s)s.hq=gradeHi(topSR(collect(R)));return s};
+const calc9=calcBestProfile;calcBestProfile=function(){const b=calc9(),h=bestS();if(b&&h){const f=fmt(h.rx.s,h.rx.sm);Object.assign(b,{low:f.lo,high:f.top,topMidi:f.top,avgHigh:gradeHi(f.top),tier:h.tier,score:h.score})}return b};
+function note9(){let e=$('src9');if(!e){$('chips').insertAdjacentHTML('afterend','<div id="src9" style="text-align:center;font-size:12px;margin:4px 0 8px;opacity:.75"></div>');e=$('src9')}
+ const h=bestS(),L=HIST[HIST.length-1];
+ e.textContent=h?`Label di atas: sesi terbaikmu (${h.date}). Kartu di bawah: rekaman terakhir (${L.date}).`:''}
+applyRange=function(){const h=bestS();if(!h){note9();return false}const f=fmt(h.rx.s,h.rx.sm);
+ Object.assign(D,{low:f.lo,high:f.top,topMidi:f.top,avgHigh:gradeHi(f.top),tier:h.tier,hasAnalyzed:true,lowLabel:f.parts[0],highLabel:f.parts.slice(1).join(' ~ ')||f.parts[0]});
+ sl('vt2_d',JSON.stringify(D));chipsR();pianosR();note9();return true};
+const done9=done;done=function(){done9();if(S&&R.length)applyRange()};
+const hapus9=hapus;hapus=function(i){hapus9(i);note9()};
+applyRange();
+</script>
+<script>
+// ===== V10: strained lebih ketat, mode 1 lagu, teknik + warna + nasal per nada =====
+const sd10=a=>{const u=avg(a);return Math.sqrt(avg(a.map(y=>(y-u)**2)))};
+const med10=a=>pct([...a].sort((x,y)=>x-y),.5);
+const an10=analyze;analyze=async(file,i,n)=>{const r=await an10(file,i,n),F=r.FR,song=r.dur>=90;
+ // patokan suara santai milik rekaman ini (nada di bawah E4)
+ const calm=F.filter(f=>!isNaN(f.v)&&f.v<64+OF()&&f.st>=1),ref=jl('vt10_ref');
+ let base=calm.length>50?{br:med10(calm.map(f=>f.br)),c:med10(calm.map(f=>f.c))}:ref.br!==undefined?ref:{br:-14,c:.025};
+ if(calm.length>50&&!song)sl('vt10_ref',JSON.stringify(base));
+ const flag=F.map((f,k)=>{if(isNaN(f.v)||f.v<64+OF())return 0;
+  const w=F.slice(Math.max(0,k-6),k+7).filter(g=>!isNaN(g.v)&&Math.abs(g.v-f.v)<.8);if(w.length<5)return 0;
+  const jit=avg(w.slice(1).map((g,q)=>Math.abs(g.v-w[q].v))),shim=sd10(w.map(g=>g.db));
+  const s=(f.h<3&&f.tk!=='Falsetto')+(f.br>base.br+3)+(f.c>Math.max(.028,base.c*1.6))+(jit>.12)+(shim>1.8);
+  return s>=(f.v>=72+OF()?1:f.v>=69+OF()?2:3)?1:0});
+ F.forEach((f,k)=>{if(isNaN(f.v))return;const w=flag.slice(Math.max(0,k-5),k+6);
+  if(FEEL[Math.round(f.v)]||avg(w)>=(f.v>=72+OF()?.35:.5)){f.st=0;f.why=4;f.tone='Tight / Strained'}
+  else if(song&&f.st>=1&&f.c>.04){f.st=0;f.why=1}});
+ return r};
+// nada yang ditandai mencekik tidak boleh masuk SR/AB dari sesi mana pun
+const fmt10=fmt;fmt=(s,e)=>{const a={...s},b={...e};for(const m in FEEL){delete a[m];delete b[m]}return fmt10(a,b)};
+const pc10=(a,fn)=>Math.round(a.filter(fn).length/(a.length||1)*100);
+function detail10(){
+ const all=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v))),by={};
+ all.forEach(f=>(by[Math.round(f.v)]=by[Math.round(f.v)]||[]).push(f));
+ const rows=Object.keys(by).map(Number).filter(m=>by[m].length>=10).sort((a,b)=>b-a).map(m=>{const g=by[m],s=pc10(g,f=>f.why==4),red=FEEL[m]||s>=20;
+  return`<tr${red?' style="color:#d93a40"':''}><td><b>${nm(m)}</b></td><td>${top1(g.map(f=>f.tk))}</td><td>${top1(g.map(f=>f.tone))}</td><td>${pc10(g,f=>f.nasal)}%</td><td>${FEEL[m]?'Strained (kamu tandai)':red?'Strained '+s+'%':pc10(g,f=>f.st>=1)>=80?'Support':'Belum support'}</td></tr>`}).join('');
+ const time=R.map(r=>{const step=r.dur>=90?15:Math.max(3,Math.ceil(r.dur/4));let prev=null,o='';
+  for(let t=0;t<r.dur;t+=step){const g=r.FR.filter(f=>f.t>=t&&f.t<t+step&&!isNaN(f.v));if(g.length<25)continue;
+   const na=pc10(g,f=>f.nasal),st=pc10(g,f=>f.why==4),ch=prev===null?'':na<=prev-15?' ↓ nasal berkurang':na>=prev+15?' ↑ makin nasal':'';prev=na;
+   o+=`<br><b>${mmss(Math.floor(t))}</b> ${top1(g.map(f=>f.tk))} · ${top1(g.map(f=>f.tone))} · nasal ${na}%${ch}${st?` · <span style="color:#d93a40">strained ${st}%</span>`:''}`}
+  return`<p><b>${esc(r.name)}</b>${o||'<br>Nada terlalu sedikit.'}</p>`}).join('');
+ $('d10').innerHTML=`<b>Detail per nada (perkiraan)</b><div class="tw"><table><tr><th>Nada</th><th>Teknik</th><th>Warna</th><th>Nasal</th><th>Status</th></tr>${rows}</table></div><b>Perubahan sepanjang rekaman</b>${time}`}
+$('tek').insertAdjacentHTML('afterend','<div id="d10" class="rbox"></div>');
+const done10=done;done=function(){done10();if(S&&R.length){detail10();mark();pianosR()}};
+$('rt').addEventListener('click',()=>{$('d10').innerHTML='';try{localStorage.removeItem('vt10_ref')}catch(e){}});
+mark();applyRange();pianosR();feelR();
+</script>
+<script>
+// ===== V11: gender, tipe vokal terkunci, penilaian ketat per gender =====
+const G11=GEN(),GL=G11==='f'?'Perempuan':'Laki-laki';
+let T11=ls('vt11_type','');
+// [nama, nada bawah, nada atas] dalam MIDI
+const TYPES={m:[['Bass',40,64],['Baritone',45,69],['Tenor',48,72]],f:[['Alto',53,77],['Mezzo-Soprano',57,81],['Soprano',60,84]]};
+// [0, 100] untuk nada tertinggi; [100, 0] untuk nada terendah
+const STD={m:{hi:[62,76],lo:[43,53]},f:{hi:[69,83],lo:[53,62]}};
+const ctx11=()=>`Gender: ${GL}. Tipe vokal (sudah dikunci aplikasi, jangan diubah atau ditebak ulang): ${T11||'belum ada'}. Nilai HANYA dengan standar suara ${GL.toLowerCase()}; jangan memakai patokan gender lain. Nilai dari rekaman. Sebut HANYA nada yang ada di data DSP; jangan menambah nada lain.`;
+function typeOf(){
+ const v=R.flatMap(r=>r.med.filter(a=>!isNaN(a))).sort((a,b)=>a-b);if(v.length<100)return'';
+ const lo=pct(v,.05),hi=pct(v,.95),mid=(lo+hi)/2,wide=hi-lo>=12;
+ const d=t=>Math.abs(mid-(t[1]+t[2])/2)+(wide?.6*Math.abs(lo-t[1]):0);
+ return TYPES[G11].slice().sort((a,b)=>d(a)-d(b))[0][0]+(wide?'':' (perkiraan awal)');
+}
+const ev11=evaluate;evaluate=function(){
+ const c=ev11(),g=STD[G11||'m'],k=Object.keys(collect(R).s).map(Number).filter(m=>!FEEL[m]),has=k.length>0;
+ const lo=has?Math.min(...k):0,hi=has?Math.max(...k):0,fr=R.flatMap(r=>r.FR.filter(f=>!isNaN(f.v))),n=fr.length||1;
+ const sp=fr.filter(f=>f.st>=1).length/n*100,str=fr.filter(f=>f.why==4).length/n*100;
+ const sds=R.flatMap(r=>r.seg).filter(x=>x.d>=.6).map(x=>x.sd).sort((a,b)=>a-b),sd=sds.length?pct(sds,.6):null;
+ c.parts=[
+  ['Nada tertinggi (support)',has?cl((hi-g.hi[0])/(g.hi[1]-g.hi[0])*100):0,.30,has?nm(hi)+' · nilai 100 di '+nm(g.hi[1]):'belum ada nada tersupport'],
+  ['Lebar rentang support',has?cl((hi-lo)/26*100):0,.15,(has?hi-lo:0)+' semitone · nilai 100 di 26'],
+  ['Nada rendah (support)',has?cl((g.lo[1]-lo)/(g.lo[1]-g.lo[0])*100):0,.10,has?nm(lo)+' · nilai 100 di '+nm(g.lo[0]):'—'],
+  ['Persentase support',cl((sp-55)/40*100),.25,Math.round(sp)+'% · nilai 100 di 95%'],
+  ['Kestabilan nada tahan',sd===null?0:cl(100-(sd-7)*5),.20,sd===null?'tidak ada nada ditahan ≥0,6 dtk':Math.round(sd)+' cent · nilai 100 di ≤7 cent']];
+ let x=c.parts.reduce((t,p)=>t+p[1]*p[2],0)-Math.min(15,Math.max(0,str-5)*.6);
+ if(str>5)c.warn.push(`Strained ${Math.round(str)}%, skor dipotong.`);
+ if(sp<60)x=Math.min(x,57);
+ if(str>15||n*.02<15)x=Math.min(x,65);
+ x=cl(x);
+ const t=tier(x),i=tIdx(t),f=TI[i][1],top=TI[i+1]?TI[i+1][1]:100,q=(x-f)/(top-f);
+ Object.assign(c,{raw:x,rating:x,tier:t,sub:q<.34?'Low':q<.67?'Mid':'High'});
+ if(c.delta===null){c.base=x;c.baseTier=t}else c.delta=x-c.base;
+ return c;
+};
+const ch11=chipsR;chipsR=function(){D.type=T11||'Belum ditentukan';ch11();if(G11)$('chips').insertAdjacentHTML('afterbegin',`<span class="chip">${G11==='f'?'♀':'♂'} ${GL}</span>`);$('rc').onclick=()=>$('pl').scrollIntoView({behavior:'smooth',block:'center'})};
+function typeR(){const b=$('tc')&&$('tc').querySelector('.tc1+div b');if(b)b.textContent=T11||'Belum ditentukan'}
+const sc11=showCard;showCard=function(c){sc11(c);typeR()};
+const done11=done;done=function(){
+ if(!T11&&R.length){T11=typeOf();if(T11){sl('vt11_type',T11);D.type=T11}}
+ done11();chipsR();typeR();
+ const b=$('sum').querySelectorAll('b')[1];if(b)b.textContent=T11||'Belum ditentukan';
+};
+const clear11=a=>a.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+// Hanya ketukan asli pada "Retest" yang membuka kunci gender & tipe
+$('rt').addEventListener('click',e=>{if(!e.isTrusted)return;clear11(['vt11_g','vt11_type','vt3_card','vt3_touch','vt4_feel','vt10_ref']);location.reload()});
+// Sakelar geser gender: sekali pilih langsung terkunci
+document.head.insertAdjacentHTML('beforeend',`<style>
+#gc{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden;cursor:default}
+#gc i{position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--cur);transition:transform .25s;opacity:0}
+#gc.m i,#gc.f i{opacity:1}#gc.f i{transform:translateX(100%)}
+#gc button{position:relative;font:inherit;border:0;background:none;color:var(--navy);padding:5px 10px;cursor:pointer}
+#gc.m [data-g=m],#gc.f [data-g=f]{color:var(--cream)}#gc.m [data-g=f],#gc.f [data-g=m]{opacity:.4;cursor:default}
+#gc.m,#gc.f{grid-template-columns:1fr}#gc.m i,#gc.f i{width:100%;transform:none}#gc.m [data-g=f],#gc.f [data-g=m]{display:none}
+</style>`);
+let arm12='';
+const ch12=chipsR;chipsR=function(){ch12();
+ let c=$('gc');
+ if(!c){if(G11)$('chips').firstElementChild.remove();
+  $('chips').insertAdjacentHTML('afterbegin',`<span class="chip ${G11||''}" id="gc"><i></i><button data-g="m">♂ Laki-laki</button><button data-g="f">♀ Perempuan</button></span>`);c=$('gc')}
+ c.onclick=pick12};
+function pick12(e){
+ const g=e.target.dataset.g;if(!g)return;
+ if(G11)return toast('Terkunci. Retest untuk ganti');
+ if(HIST.length){
+  if(arm12!==g){arm12=g;return toast('Riwayat lama akan dihapus. Ketuk lagi')}
+  clear11(['vt2_d','vt2_ns','vt2_ai','vt2_hist','vt3_card','vt3_touch','vt4_feel','vt10_ref','vt11_type']);
+ }
+ sl('vt11_g',g);$('gc').className='chip '+g;$('gc').onclick=null;setTimeout(()=>location.reload(),300);
+}
+const go12=go;go=async f=>{if(!G11)return prog('Pilih gender di bawah nama dulu.');return go12(f)};
+if(G11&&!D.hasAnalyzed&&G11==='f'){D.low=55;D.high=77;pianosR()}
+chipsR();typeR();
+</script>
+<script>
+// Tema perempuan: Vanilla Cream, Blush Petal, Rosewood, Sage Leaf, Misty Sky, Midnight Lagoon
+{
+ const F=GEN()==='f',P=F?{'10286b':'2d3a47','102a6b':'2d3a47','0b1f58':'2d3a47','cea273':'f7c8d3','015185':'b46a72','5990c0':'a9b7c6','fcedd3':'fff7e6','fff8ea':'fffcf4','cfe3f4':'d3dbc2','f2b5a7':'e9a9b4','e6c99b':'f0b4c3','b98a5a':'d9929f','46629f':'6b7888','0a1a45':'1f2933'}:{'10286b':'18323f','102a6b':'18323f','0b1f58':'18323f','cea273':'eeb98d','015185':'2f6b80','5990c0':'6d9cb0','fcedd3':'f3ece2','fff8ea':'fffcf7','cfe3f4':'bfcf9c','f2b5a7':'f0b8a8','e6c99b':'f2c59c','b98a5a':'d18f60','46629f':'55788a','0a1a45':'0f232d'};
+ const re=new RegExp('#('+Object.keys(P).join('|')+')','gi');
+ document.querySelectorAll('style').forEach(e=>e.textContent=e.textContent.replace(re,(a,h)=>'#'+P[h.toLowerCase()]));
+ document.querySelector('meta[name=theme-color]').content=F?'#b46a72':'#2f6b80';
+ const t=$('tgn'),fix=()=>{if(t.textContent.includes('Biru'))t.textContent=t.textContent.replace('Biru','Hijau').replace('merah',F?'merah':'merah muda')};
+ new MutationObserver(fix).observe(t,{childList:true});fix();
+}
+</script>
+<style>
+#bim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;touch-action:none;cursor:grab;display:none}
+#ban .nt{z-index:2}#ban.pic .cl{display:none}
+.bbt{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:6px}
+.bbt>*{position:relative;overflow:hidden;font:800 11px system-ui;background:#000a;color:#fff;border:0;border-radius:99px;padding:6px 10px;cursor:pointer}
+</style>
+<script>
+// Banner: ganti gambar dan geser posisinya
+{
+ const b=$('ban');
+ b.insertAdjacentHTML('afterbegin','<img id="bim" alt="" draggable="false">');
+ b.insertAdjacentHTML('beforeend','<div class="bbt"><label>📷 Ganti banner<input id="bf" class="fi" type="file" accept="image/*" aria-label="Ganti banner"></label><button id="bx" aria-label="Hapus banner">✕</button></div>');
+ const im=$('bim');let y=+ls('vt13_y','50'),drag=null;
+ const show=u=>{im.src=u;im.style.display=u?'block':'none';$('bx').style.display=u?'':'none';b.classList.toggle('pic',!!u);im.style.objectPosition='50% '+y+'%'};
+ show(ls('vt13_b',''));
+ $('bf').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';const i=new Image();
+  i.onload=()=>{const k=Math.min(1,960/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+   const u=c.toDataURL('image/jpeg',.8);y=50;show(u);try{localStorage.setItem('vt13_b',u);localStorage.setItem('vt13_y','50')}catch(err){toast('Gambar tidak bisa disimpan')}URL.revokeObjectURL(i.src)};
+  i.onerror=()=>toast('Gagal memuat gambar');i.src=URL.createObjectURL(f)};
+ $('bx').onclick=()=>{try{localStorage.removeItem('vt13_b')}catch(e){}show('')};
+ im.onpointerdown=e=>{drag=[e.clientY,y];im.setPointerCapture(e.pointerId)};
+ im.onpointermove=e=>{if(!drag)return;const extra=im.naturalHeight*Math.max(im.clientWidth/im.naturalWidth,im.clientHeight/im.naturalHeight)-im.clientHeight;
+  if(extra>1){y=cl(drag[1]-(e.clientY-drag[0])/extra*100);im.style.objectPosition='50% '+y+'%'}};
+ im.onpointerup=im.onpointercancel=()=>{if(drag){drag=null;sl('vt13_y',y)}};
+}
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script>
+// Kartu Tier: label average nada tinggi & rendah
+const sm14=summarize;summarize=function(){const s=sm14();if(s&&EV)EV.low=lab(s.sc.low);return s};
+const AVG14={F:'Weak',D:'Weak–Average',C:'Average',B:'Good',A:'Strong',S:'Strong'};
+function avg14(c){const h=$('tc').querySelector('.tc1');if(!h||!c||!c.tier)return;
+ const L=HIST[HIST.length-1],low=c.low||(L&&L.lowSc!==undefined?lab(L.lowSc):'');
+ h.insertAdjacentHTML('afterend',`<div>Average Note : <b>(${c.sub}) ${AVG14[c.tier[0]]}</b></div>${low?`<div>Nada Rendah : <b>${low}</b></div>`:''}`)}
+const sc14=showCard;showCard=function(c){sc14(c);avg14(c);
+ // Voice Type tidak lagi tepat di bawah judul, jadi diisi ulang di sini
+ $('tc').querySelectorAll('.tc>div').forEach(d=>{if(d.textContent.startsWith('Voice Type'))d.querySelector('b').textContent=T11||'Belum ditentukan'})};
+try{const c=JSON.parse(ls('vt3_card','null'));if(c)showCard(c)}catch(e){}
+</script>
+<script>
+// Penulisan kartu gaya KVA
+const ST15={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
+const midi15=t=>{const m=/^([A-G][#b]?)(-?\d)$/.exec(t.trim());return m?ST15[m[1]]+12*(+m[2]+1):null};
+function span15(x){const p=String(x).split('~'),a=midi15(p[0].split('/').pop()),b=midi15(p[p.length-1].split('/')[0]);
+ if(a===null||b===null||b<=a)return'';const d=b-a,o=Math.floor(d/12),n=Math.floor(d%12/2),h=d%2,w=(v,u)=>v?`${v} ${u}${v>1?'s':''}`:'';
+ const q=[w(o,'Octave'),w(n,'Note'),w(h,'Semitone')].filter(Boolean);return'('+(q.length>1?q.slice(0,-1).join(', ')+' and '+q.at(-1):q[0])+')'}
+const sc15=showCard;showCard=function(c){sc15(c);
+ const card=$('tc').querySelector('.tc'),h=card&&card.querySelector('.tc1');if(!h)return;
+ const L=HIST[HIST.length-1],low=c.low||(L&&L.lowSc!==undefined?lab(L.lowSc):'');
+ card.querySelectorAll(':scope>div:not(.tc1)').forEach(d=>d.remove());
+ const row=(k,v,x)=>`<div style="margin-top:8px">${k} : <b>${v}</b>${x?`<div style="font-size:12px;opacity:.85">${x}</div>`:''}</div>`;
+ h.insertAdjacentHTML('afterend',row('Vocal Range',c.ab,span15(c.ab))+row('Supported Range',c.sr,span15(c.sr))+row('Voice Type',T11||'Belum ditentukan')+row('Average Note',`(${c.sub}) ${AVG14[c.tier[0]]}`)+(low?row('Low Notes',low):''))};
+try{const c=JSON.parse(ls('vt3_card','null'));if(c)showCard(c)}catch(e){}
+</script>
+<script>
+// Average note memakai tingkatan KVA; huruf tier tetap F sampai S. [batas skor bawah, nama]
+const KVA=[[0,'Underdeveloped'],[15,'Weak'],[28,'Weak - Average'],[58,'Average'],[79,'Average - Above Average'],[84,'Above Average'],[91,'Proficient'],[97,'Good'],[99,'Great / Excellent']];
+function kva(v){let i=KVA.length-1;while(i&&v<KVA[i][0])i--;const a=KVA[i][0],b=KVA[i+1]?KVA[i+1][0]:100.01,q=(v-a)/(b-a);return`(${q<1/3?'Low':q<2/3?'Mid':'High'}) ${KVA[i][1]}`}
+formatHighAverage=function(x,top,done,t){
+ if(!done||!t||t==='-')return'Undeveloped';
+ const h=[...HIST].reverse().find(h=>h.tier===t),i=tierIdx(t);
+ return kva(h?h.score:(TI[i][1]+(TI[i+1]?TI[i+1][1]:100))/2)};
+const sc16=showCard;showCard=function(c){sc16(c);
+ $('tc').querySelectorAll('.tc>div').forEach(d=>{if(d.textContent.startsWith('Average Note'))d.querySelector('b').textContent=kva(c.rating)})};
+chipsR();renderHistoryTab();
+try{const c=JSON.parse(ls('vt3_card','null'));if(c)showCard(c)}catch(e){}
+</script>
+</body></html>
